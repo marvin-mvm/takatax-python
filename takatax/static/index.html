@@ -70,7 +70,7 @@ $("#f").addEventListener("submit", async (e) => {
     const j = await r.json();
     if (!r.ok) throw new Error(j.detail || "Something went wrong");
     runId = j.run_id;
-    $("#summary").innerHTML = `<p class="big">${esc(j.headline)}</p>
+    $("#summary").innerHTML = (j.demo ? `<p class="warn">Demo mode: your files were not read. These are sample documents.</p>` : "") + `<p class="big">${esc(j.headline)}</p>
       <p>${j.needs_review} to double-check · ${j.rejected} not counted</p>
       <button id="pay">Unlock for ₱${j.price_php} (GCash / Maya)</button>`;
     $("#summary").classList.remove("hidden");

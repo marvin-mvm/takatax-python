@@ -22,6 +22,7 @@ from fastapi.responses import FileResponse, PlainTextResponse
 from starlette.concurrency import run_in_threadpool
 
 from takatax.extract.claude import ClaudeExtractor, Extractor, UploadedFile
+from takatax.extract.demo import DemoExtractor
 from takatax.extract.schema import suggested_regime
 from takatax.models import BusinessType, DocStatus, DocType, IncomeTaxRegime, TaxpayerProfile
 from takatax.rules.engine import Carryover, QuarterRun, run_quarter
@@ -50,10 +51,17 @@ RUNS: dict[str, Run] = {}
 app = FastAPI(title="Takatax", version="0.1.0")
 
 
-def get_extractor(request: Request) -> Extractor:
+def demo_mode() -> bool:
+    return os.environ.get("TAKATAX_DEMO") == "1"
+
+
+def get_extractor(request: Request, year: int) -> Extractor:
     ex = getattr(request.app.state, "extractor", None)
-    if ex is None:
-        ex = request.app.state.extractor = ClaudeExtractor()
+    if ex is not None:
+        return ex
+    if demo_mode():
+        return DemoExtractor(year)
+    ex = request.app.state.extractor = ClaudeExtractor()
     return ex
 
 
@@ -107,7 +115,7 @@ async def create_run(
     carryover_cost_of_sales: Decimal | None = Form(None),
     carryover_itemized_deductions: Decimal | None = Form(None),
 ):
-    extractor = get_extractor(request)
+    extractor = get_extractor(request, year)
 
     # 1. Anchor: the COR fills in what the user didn't type. Explicit fields win.
     reg = None
@@ -192,6 +200,7 @@ def _summary(run: Run) -> dict:
         ),
         "price_php": PRICE_PHP,
         "paid": run.paid,
+        "demo": demo_mode(),
     }
 
 

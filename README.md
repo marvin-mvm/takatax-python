@@ -30,7 +30,10 @@ The model only **reads** documents. A deterministic rules engine decides what co
 
 ```bash
 pip install -e ".[dev]"
-pytest                                   # 30 tests, no network needed
+pytest                                   # 31 tests, no network needed
+
+# Click-through demo with sample documents, no API key needed:
+TAKATAX_DEMO=1 TAKATAX_DEV_PAYMENTS=1 uvicorn takatax.api:app
 
 export ANTHROPIC_API_KEY=...             # or `ant auth login`
 export TAKATAX_DEV_PAYMENTS=1            # enables the fake "pay" button
@@ -43,6 +46,7 @@ uvicorn takatax.api:app --reload         # http://localhost:8000
 | `TAKATAX_EFFORT` | `medium` | Model effort (`low`/`medium`/`high`); tune against an eval |
 | `TAKATAX_PRICE_PHP` | `199` | Price per run |
 | `TAKATAX_DEV_PAYMENTS` | unset | `1` enables `POST /runs/{id}/dev-pay` |
+| `TAKATAX_DEMO` | unset | `1` uses sample documents instead of reading uploads (no API key needed) |
 
 The free regime calculator:
 

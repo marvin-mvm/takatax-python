@@ -108,3 +108,17 @@ def test_regime_compare(client):
 
 def test_index_served(client):
     assert "Takatax" in client.get("/").text
+
+
+def test_demo_mode_without_api_key(monkeypatch):
+    monkeypatch.setenv("TAKATAX_DEMO", "1")
+    monkeypatch.setenv("TAKATAX_DEV_PAYMENTS", "1")
+    app.state.extractor = None
+    c = TestClient(app)
+    r = c.post("/runs", data={"year": "2026", "quarter": "3"},
+               files=[("files", ("a.jpg", b"x", "image/jpeg")), ("cor", ("cor.jpg", b"x", "image/jpeg"))])
+    s = r.json()
+    assert s["demo"] is True and s["needs_review"] >= 1 and s["rejected"] >= 2
+    c.post(f"/runs/{s['run_id']}/dev-pay")
+    res = c.get(f"/runs/{s['run_id']}/result").json()
+    assert res["returns"][0]["required"] is True
