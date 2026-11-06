@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Takatax</title>
+<style>
+  :root { --bg:#f7f7f4; --card:#fff; --ink:#1b1b18; --muted:#66665f; --line:#e3e3dc; --accent:#0a6b4f; --warn:#9a5b00; --bad:#a3262a; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#141412; --card:#1d1d1a; --ink:#ecece6; --muted:#a3a39a; --line:#33332e; --accent:#3fbf8f; --warn:#e0a443; --bad:#e46a6e; } }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width:640px; margin:0 auto; padding:24px 16px 64px; }
+  h1 { font-size:1.6rem; margin:0 0 4px; } .sub { color:var(--muted); margin:0 0 24px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:20px; margin-bottom:16px; }
+  label { display:block; font-weight:600; margin:12px 0 4px; } .hint { color:var(--muted); font-size:.875rem; font-weight:400; }
+  input, select { width:100%; padding:10px; border:1px solid var(--line); border-radius:8px; background:var(--bg); color:var(--ink); font:inherit; }
+  .row { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  button { margin-top:20px; width:100%; padding:14px; border:0; border-radius:10px; background:var(--accent); color:#fff; font:600 1rem system-ui; cursor:pointer; }
+  button:disabled { opacity:.5; }
+  table { width:100%; border-collapse:collapse; font-size:.95rem; } td { padding:6px 0; border-bottom:1px solid var(--line); } td.n { text-align:right; font-variant-numeric:tabular-nums; }
+  .warn { color:var(--warn); font-size:.9rem; } .bad { color:var(--bad); } .big { font-size:1.25rem; font-weight:700; }
+  .hidden { display:none; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Takatax</h1>
+  <p class="sub">Dump your receipts and 2307s. Get your 1701Q and 2551Q figures. Pay only when you file.</p>
+
+  <form id="f" class="card">
+    <label>Certificate of Registration (BIR 2303) <span class="hint">optional, fills in your details</span></label>
+    <input type="file" name="cor" accept="image/*,application/pdf">
+    <div class="row">
+      <div><label>TIN</label><input name="tin" placeholder="123-456-789-000"></div>
+      <div><label>Name</label><input name="name"></div>
+    </div>
+    <label>Income tax option for this year</label>
+    <select name="regime">
+      <option value="">Read it from my COR</option>
+      <option value="8_percent">8% flat rate</option>
+      <option value="graduated_osd">Graduated + 40% OSD</option>
+      <option value="graduated_itemized">Graduated + itemized deductions</option>
+    </select>
+    <div class="row">
+      <div><label>Year</label><input name="year" type="number" value="2026" required></div>
+      <div><label>Quarter</label><select name="quarter"><option>1</option><option>2</option><option selected>3</option><option>4</option></select></div>
+    </div>
+    <label>Invoices you issued, expense receipts, Form 2307s <span class="hint">photos, PDFs or a ZIP; Jan 1 to quarter end</span></label>
+    <input type="file" name="files" multiple required accept="image/*,application/pdf,.zip">
+    <button id="go">Read my documents</button>
+  </form>
+
+  <section id="summary" class="card hidden"></section>
+  <section id="result" class="hidden"></section>
+</main>
+<script>
+const $ = (s) => document.querySelector(s);
+const peso = (x) => "₱" + Number(x).toLocaleString("en-PH", { minimumFractionDigits: 2 });
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+let runId = null;
+
+$("#f").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const fd = new FormData(e.target);
+  for (const k of ["tin", "name", "regime"]) if (!fd.get(k)) fd.delete(k);
+  if (!fd.get("cor")?.size) fd.delete("cor");
+  $("#go").disabled = true; $("#go").textContent = "Reading… this takes a minute";
+  try {
+    const r = await fetch("/runs", { method: "POST", body: fd });
+    const j = await r.json();
+    if (!r.ok) throw new Error(j.detail || "Something went wrong");
+    runId = j.run_id;
+    $("#summary").innerHTML = `<p class="big">${esc(j.headline)}</p>
+      <p>${j.needs_review} to double-check · ${j.rejected} not counted</p>
+      <button id="pay">Unlock for ₱${j.price_php} (GCash / Maya)</button>`;
+    $("#summary").classList.remove("hidden");
+    $("#pay").onclick = pay;
+  } catch (err) { alert(err.message); }
+  $("#go").disabled = false; $("#go").textContent = "Read my documents";
+});
+
+async function pay() {
+  // Dev stand-in for the payment provider's checkout + webhook.
+  const p = await fetch(`/runs/${runId}/dev-pay`, { method: "POST" });
+  if (!p.ok) return alert("Payments are not configured.");
+  const j = await (await fetch(`/runs/${runId}/result`)).json();
+  $("#result").innerHTML = j.returns.filter((x) => x.required || x.warnings.length).map((ret) => `
+    <div class="card"><h2>BIR Form ${ret.form} · Q${ret.quarter} ${ret.year}</h2>
+      ${ret.due_date ? `<p>Due ${esc(ret.due_date)}</p>` : ""}
+      <table>${ret.lines.map((l) => `<tr><td>${esc(l.label)}</td><td class="n">${peso(l.amount)}</td></tr>`).join("")}</table>
+      ${ret.required ? `<p class="big">Pay: ${peso(ret.amount_payable)}</p>` : ""}
+      ${ret.warnings.map((w) => `<p class="warn">${esc(w)}</p>`).join("")}</div>`).join("") +
+    `<div class="card"><h2>Documents</h2><table>${j.documents.map((d) => `
+      <tr><td>${esc(d.file)}<br><span class="hint">${esc(d.type)} ${esc(d.date || "")}</span>
+      ${d.reasons.map((x) => `<br><span class="${d.status === "rejected" ? "bad" : "warn"}">${esc(x)}</span>`).join("")}</td>
+      <td class="n">${peso(d.amount)}</td></tr>`).join("")}</table>
+      ${j.sawt.length ? `<p><a href="/runs/${runId}/sawt.csv">Download SAWT schedule (CSV)</a></p>` : ""}
+      <p class="hint">${esc(j.disclaimer)}</p></div>`;
+  $("#result").classList.remove("hidden");
+}
+</script>
+</body>
+</html>

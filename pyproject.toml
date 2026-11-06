@@ -1,0 +1,29 @@
+[project]
+name = "takatax"
+version = "0.1.0"
+description = "Pay-per-run Philippine quarterly tax calculator for freelancers and professionals"
+requires-python = ">=3.11"
+dependencies = [
+    "anthropic>=2.6",
+    "fastapi>=0.115",
+    "python-multipart>=0.0.9",
+    "pydantic>=2.7",
+    "pillow>=10",
+    "uvicorn>=0.30",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "httpx>=0.27"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["takatax*"]
+
+[tool.setuptools.package-data]
+takatax = ["static/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
