@@ -76,7 +76,7 @@ The upload accepts everything; the engine explains which documents count and why
 
 Model names never appear in the product or pricing; they change too often.
 
-**Document limits:** every parse run and every month of Premium includes **300 documents**; each additional document costs **₱2**. Files are counted for free at upload, so the price is shown before payment (e.g. "350 documents: 300 included + 50 × ₱2 = ₱100"). Files are capped at 10 MB each, with a hard maximum per run against abuse, two re-uploads per paid run, and hard spending caps on AI accounts.
+**Document limits:** every parse run includes **300 documents of any type** (receipts, invoices, received 2307s, withholding records), whenever the run happens: the limit is per run, not per month or quarter. Each month of Premium includes 300 documents; each additional document costs **₱2**. Files are counted for free at upload, so the price is shown before payment (e.g. "350 documents: 300 included + 50 × ₱2 = ₱100"). Files are capped at 10 MB each, with a hard maximum per run against abuse, two re-uploads per paid run, and hard spending caps on AI accounts.
 
 **Choosing settings:** test on 100–200 real, consented documents (faded thermal receipts, handwritten ORs, 2307s). Measure exact matches on amounts, TINs, dates and type; how often Flash admits uncertainty when it's wrong; what share of documents go to Pro; and what share still reach the user. Tune the confidence threshold so Pro handles the hard documents and few reach the user. Use paid API tiers only (free tiers may use inputs for training).
 
@@ -94,7 +94,7 @@ Model names never appear in the product or pricing; they change too often.
 | Bookkeeper / CPA | Boost in search results | e.g. ₱99 per 7 days |
 | Lenders, banks | Ads (section 9) | Per placement |
 
-**No parse, no fee.** Revenue comes only from parse runs, storage and Premium. Each document is parsed once, in the month it's uploaded; every form after that is math on stored data and costs nothing to produce, so it's free: 0619-E (withholding agents, months 1–2 of each quarter, due the 10th), 1601-EQ, 2551Q, 1701Q and the annual return. Freelancers typically batch one run per quarter; withholding agents (clinics, shops paying rent or contractors) upload monthly. Engine support for 0619-E and 1601-EQ still has to be built.
+**No parse, no fee.** Revenue comes only from parse runs, storage and Premium. Each document is parsed once, in the month it's uploaded; every form after that is math on stored data and costs nothing to produce, so it's free: 0619-E (withholding agents, months 1–2 of each quarter, due the 10th), 1601-EQ, 2551Q, 1701Q and the annual return. Users run whenever they like; each run is ₱199 regardless of size. Freelancers typically batch one run per quarter; withholding agents (clinics, shops paying rent or contractors) usually run monthly. Forms a business issues (QAP, 2307s to its suppliers) are produced free from parsed payments; 2307s a user receives are uploads and count toward the run's 300. Engine support for 0619-E and 1601-EQ still has to be built.
 
 **Premium** is for businesses that upload and parse every month. It beats buying separately (3 × ₱250 storage + ₱199 parse run = ₱949). Reading quality is the same as every filing; Premium adds storage and a monthly document allowance.
 - Includes **300 documents a month**; each additional document is ₱2. Without a cap, heavy uploaders could cost more in AI than the plan earns.
