@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Photo prep test</title>
+<style>
+  :root { --bg:#f4f6f3; --panel:#fff; --ink:#17201b; --muted:#5d6b63; --line:#dbe2dc; --accent:#0b6b4e; --warn:#8a5a06; --warn-bg:#fbf0dc; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#0f1512; --panel:#17201b; --ink:#e6ede8; --muted:#9aa8a0; --line:#2a3630; --accent:#46c290; --warn:#e3ab4d; --warn-bg:#2f2412; color-scheme: dark; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 900px; margin: 0 auto; padding: 24px 16px 64px; display: flex; flex-direction: column; gap: 16px; }
+  h1 { margin: 0; font-size: 1.5rem; }
+  .muted { color: var(--muted); }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+  .row { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
+  progress { width: 100%; }
+  .scroll { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+  th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: middle; white-space: nowrap; }
+  th { font-size: .8rem; color: var(--muted); font-weight: 600; }
+  td.n { text-align: right; }
+  img.thumb { width: 56px; height: 56px; object-fit: cover; border-radius: 6px; border: 1px solid var(--line); display: block; }
+  .flag { color: var(--warn); font-weight: 600; }
+  .notice { background: var(--warn-bg); color: var(--warn); border-radius: 10px; padding: 12px 14px; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Photo prep test</h1>
+    <p class="muted">Pick receipt photos. Each is rotated, shrunk, contrast-adjusted and checked for blur, darkness and glare, all in this browser. Nothing is uploaded.</p>
+  </header>
+
+  <section class="card">
+    <div class="row">
+      <input id="files" type="file" accept="image/*" multiple>
+      <label><input id="contrast" type="checkbox" checked> Contrast boost</label>
+    </div>
+    <progress id="progress" value="0" max="1" hidden></progress>
+    <p id="status" class="muted"></p>
+  </section>
+
+  <p id="notice" class="notice" hidden></p>
+
+  <section class="card">
+    <div class="scroll">
+      <table>
+        <thead><tr><th></th><th>File</th><th>Size before → after</th><th>Pixels</th><th>Sharpness</th><th>Brightness</th><th>Glare</th><th>Result</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+    <p class="muted">Flags: sharpness under 80, brightness under 70, or glare over 12%. Starting values, to be tuned on real receipts.</p>
+  </section>
+</main>
+
+<script type="module">
+  import { FLAG_TEXT, prepareAll } from "./photo-prep.js";
+
+  const $ = (s) => document.querySelector(s);
+  const kb = (b) => `${Math.round(b / 1024).toLocaleString()} KB`;
+  const cell = (text, cls) => { const td = document.createElement("td"); td.textContent = text; if (cls) td.className = cls; return td; };
+
+  $("#files").addEventListener("change", async (e) => {
+    const files = e.target.files;
+    if (!files.length) return;
+    const rows = $("#rows");
+    rows.replaceChildren();
+    $("#notice").hidden = true;
+    $("#progress").hidden = false;
+    $("#progress").max = files.length;
+    const started = performance.now();
+    let before = 0, after = 0;
+
+    const results = await prepareAll(files, {
+      contrast: $("#contrast").checked,
+      onEach(r, i, total) {
+        $("#progress").value = i + 1;
+        $("#status").textContent = `Preparing ${i + 1} of ${total}`;
+        before += r.originalBytes;
+        after += r.preparedBytes;
+
+        const tr = document.createElement("tr");
+        const thumbTd = document.createElement("td");
+        if (r.blob) {
+          const img = document.createElement("img");
+          img.className = "thumb";
+          img.alt = "";
+          img.src = URL.createObjectURL(r.blob);
+          thumbTd.append(img);
+        }
+        const m = r.measurements;
+        tr.append(
+          thumbTd,
+          cell(r.file.name),
+          cell(r.skipped ? "not an image" : `${kb(r.originalBytes)} → ${kb(r.preparedBytes)}`),
+          cell(r.width ? `${r.width}×${r.height}` : "—"),
+          cell(m ? Math.round(m.sharpness).toLocaleString() : "—", "n"),
+          cell(m ? Math.round(m.brightness).toString() : "—", "n"),
+          cell(m ? `${(m.glare * 100).toFixed(1)}%` : "—", "n"),
+          cell(r.flags.length ? r.flags.map((f) => FLAG_TEXT[f] || "can't be read").join(", ") : "OK", r.flags.length ? "flag" : ""),
+        );
+        rows.append(tr);
+      },
+    });
+
+    const secs = ((performance.now() - started) / 1000).toFixed(1);
+    $("#progress").hidden = true;
+    $("#status").textContent = `${results.length} photos in ${secs}s · ${kb(before)} → ${kb(after)}`;
+    const flagged = results.filter((r) => r.flags.length).length;
+    if (flagged) {
+      $("#notice").textContent = `${flagged} photo${flagged > 1 ? "s" : ""} may be hard to read. In the app: retake, or upload anyway.`;
+      $("#notice").hidden = false;
+    }
+  });
+</script>
+</body>
+</html>

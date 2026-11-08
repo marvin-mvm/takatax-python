@@ -25,6 +25,7 @@ The model only **reads** documents. A deterministic rules engine decides what co
 | `takatax/extract/` | Claude extraction: prompts, schema, image preprocessing |
 | `takatax/api.py` | FastAPI app (upload, summary, pay, result, SAWT CSV) |
 | `takatax/static/index.html` | Minimal mobile-first UI |
+| `web/photo-prep/photo-prep.js` | In-browser photo prep before upload: rotate, shrink, gentle contrast boost, blur/darkness/glare checks |
 
 ## Run it
 
@@ -47,6 +48,13 @@ uvicorn takatax.api:app --reload         # http://localhost:8000
 | `TAKATAX_PRICE_PHP` | `199` | Price per run |
 | `TAKATAX_DEV_PAYMENTS` | unset | `1` enables `POST /runs/{id}/dev-pay` |
 | `TAKATAX_DEMO` | unset | `1` uses sample documents instead of reading uploads (no API key needed) |
+
+Photo prep (runs in the browser, no dependencies):
+
+```bash
+cd web && npm test                       # pixel-math tests (Node 20+)
+python3 -m http.server 8000              # then open http://localhost:8000/photo-prep/demo.html
+```
 
 The free regime calculator:
 
