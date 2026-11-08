@@ -1,8 +1,11 @@
 # Takatax
 
-Pay-per-run quarterly tax computation for Philippine freelancers and professionals. Upload your COR, invoices, receipts and Form 2307s (photos, PDFs or a ZIP). Get the figures for **BIR Form 1701Q and 2551Q**, line by line, plus your **SAWT** schedule. Pay only when you file.
+Pay-per-run tax computation for Philippine sole proprietors and other self-filers. Upload your COR, invoices, receipts and Form 2307s (photos, PDFs or a ZIP). Get your return figures line by line, plus your **SAWT** schedule. ₱199 per run of up to 250 documents; every form computed from parsed documents is free. No parse, no fee.
 
-Product and strategy notes, including corrections to the original brief's tax logic: [`docs/STRATEGY.md`](docs/STRATEGY.md).
+- **Product plan** (pricing, reading pipeline, accounts, bookkeeper platform, community, legal checklist): [`docs/STRATEGY.md`](docs/STRATEGY.md)
+- **Market sizing and projections** (sole proprietors, partners, full profit and loss, 36-month plan): [`docs/MARKET_RESEARCH.md`](docs/MARKET_RESEARCH.md)
+
+This repository is the **prototype**: a tested Python tax engine, a single-model receipt reader, a FastAPI app and in-browser photo prep. The production plan (Supabase + Netlify, Flash → Haiku → Pro reader) is in the strategy doc.
 
 ## How it works
 
@@ -31,7 +34,7 @@ The model only **reads** documents. A deterministic rules engine decides what co
 
 ```bash
 pip install -e ".[dev]"
-pytest                                   # 31 tests, no network needed
+pytest                                   # 31 Python tests, no network needed
 
 # Click-through demo with sample documents, no API key needed:
 TAKATAX_DEMO=1 TAKATAX_DEV_PAYMENTS=1 uvicorn takatax.api:app
@@ -43,7 +46,7 @@ uvicorn takatax.api:app --reload         # http://localhost:8000
 
 | Env var | Default | |
 |---|---|---|
-| `TAKATAX_MODEL` | `claude-sonnet-5-5` | Extraction model |
+| `TAKATAX_MODEL` | `claude-sonnet-5-5` | Extraction model used by the prototype reader |
 | `TAKATAX_EFFORT` | `medium` | Model effort (`low`/`medium`/`high`); tune against an eval |
 | `TAKATAX_PRICE_PHP` | `199` | Price per run |
 | `TAKATAX_DEV_PAYMENTS` | unset | `1` enables `POST /runs/{id}/dev-pay` |
@@ -52,7 +55,7 @@ uvicorn takatax.api:app --reload         # http://localhost:8000
 Photo prep (runs in the browser, no dependencies):
 
 ```bash
-cd web && npm test                       # pixel-math tests (Node 20+)
+cd web && npm test                       # 7 pixel-math tests (Node 20+)
 python3 -m http.server 8000              # then open http://localhost:8000/photo-prep/demo.html
 ```
 
@@ -64,6 +67,14 @@ curl 'localhost:8000/regime-compare?year=2026&annual_gross=1200000&annual_expens
 
 ## Not built yet
 
+The prototype predates some product decisions in the strategy doc. Still to build:
+
+- The planned reader: Gemini Flash first, Claude Haiku recheck, Gemini Pro on disagreements, per-field confidence, arithmetic checks and the user review screen. The prototype reads with one Claude model.
+- Per-run pricing in the app (₱199 per run of up to 250 documents, ₱2 per extra document, Premium at ₱800/month with 300 documents). The prototype charges per quarterly computation.
+- 0619-E and 1601-EQ for withholding agents.
+- Accounts (one per TIN), the free trial, the tracker and the document archive.
+- The bookkeeper platform and the community.
+- Wiring photo prep into the upload page.
 - Real payments (PayMongo or Xendit GCash/Maya checkout + webhook). `/dev-pay` is a stand-in.
 - Persistent storage and accounts (runs are in memory), and saved carryover between quarters.
 - Annual ITR (1701A/1701), VAT (2550Q), depreciation, and income from bank/e-wallet statements.

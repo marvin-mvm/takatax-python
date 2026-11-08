@@ -2,6 +2,19 @@
 
 *November 2026. Official counts are scarce for bookkeepers; every estimate and assumption is labelled. Re-check against PSA, DTI, BIR and PRC releases before using these numbers with investors.*
 
+## Summary of the latest figures
+
+| | Value | Section |
+|---|---|---|
+| Target market: operating micro businesses (sole-proprietor proxy) | 1,127,058 nationally; ~201,743 in NCR | 1 |
+| Partners: 20% of accredited tax agents + CPAs at half that | 1,608 nationally; 288 in NCR | 2–4 |
+| Customers at 0.1% / 1.5% | 1,127 / 16,906 nationally | 4, 7 |
+| Full-year net profit at 0.1% (with partners, 35% operating costs, worst-case AI) | ≈ ₱910,000 nationally (≈ ₱1.44M at the 80-20 parsing split) | 8, 9 |
+| Full-year net profit at 1.5% (same basis) | ≈ ₱11.25M nationally (≈ ₱14.68M at 80-20) | 8, 9 |
+| 36-month plan: 0.1% by month 12, 1.4% by month 36 | 15,779 customers by month 36; ≈ ₱8.13M net over 36 months (direct customers only) | 10 |
+
+Sections 5 and 7 show profit **before** operating costs; section 8 is the full profit and loss.
+
 ## 1. Target: sole proprietors
 
 The target is **sole proprietors**, measured by **operating micro enterprises** (PSA 2023 List of Establishments). Freelancers are left out: there is no official count, so they are treated as upside, not part of the plan.
@@ -39,11 +52,12 @@ NCR = national × 17.9% (no regional figures published).
 - Each partner runs **one client**, 12 times a year, at the partner price of **₱149 per run**. (Partners bring revenue only through their clients. Sensitivity at 3 clients below.)
 
 **Costs (worst case)**
-- Every run is full; half of documents are unsure (Flash → Haiku → Pro: ₱80 per 250-document run, ₱96 per 300).
+- Every run is full; half of documents are unsure (Flash → Haiku → Pro: ₱80 per 250-document run, ₱96 per 300). Section 9 shows the 80-20 split.
 - Storage is full all year.
-- Payment fees 2.5%; hosting ~₱33,300 a year; trials ~₱3.50 each.
+- Payment fees 2.5%; trials ~₱3.50 each; cloud and storage scale with accounts as described in section 8.
+- Business tax: 3% percentage tax under ₱3M revenue; above it, VAT (12/112 of VAT-inclusive prices) minus input VAT on VAT-able purchases. Corporate income tax 20% for small corporations (taxable income up to ₱5M, assets up to ₱100M), 25% above.
 
-**Per account per year**
+**Per account per year** (AI, payment fees and the account's own storage)
 
 | Account | Revenue | Cost | Profit |
 |---|---|---|---|
@@ -65,30 +79,31 @@ NCR = national × 17.9% (no regional figures published).
 | CPAs (half the bookkeeper figure) | 536 | 96 |
 | Partner clients (1 each) | 1,608 | 288 |
 
-## 5. 12-month projection
+## 5. 12-month projection at 0.1%, before operating costs
 
 | | PH: direct only | PH: direct + partners | NCR: direct only | NCR: direct + partners |
 |---|---|---|---|---|
 | Revenue | ₱3,674,232 | ₱6,549,336 | ₱656,616 | ₱1,171,560 |
-| Costs | ₱1,268,901 | ₱2,892,117 | ₱254,606 | ₱545,331 |
-| **Profit before tax** | **₱2,405,331 (65%)** | **₱3,657,219 (56%)** | **₱402,010 (61%)** | **₱626,229 (53%)** |
-| Business tax | VAT –₱383,826 | VAT –₱684,172 | 3% PT –₱19,698 | 3% PT –₱35,147 |
-| Corporate income tax (20%) | –₱404,301 | –₱594,609 | –₱76,462 | –₱118,216 |
-| **Net profit** | **≈ ₱1.62M** | **≈ ₱2.38M** | **≈ ₱306,000** | **≈ ₱473,000** |
-| Net per month | ≈ ₱134,800 | ≈ ₱198,200 | ≈ ₱25,500 | ≈ ₱39,400 |
+| AI | ₱1,103,616 | ₱2,647,296 | ₱197,760 | ₱474,240 |
+| AI, fees, trials, cloud and storage | ₱1,278,617 | ₱2,903,613 | ₱264,322 | ₱555,048 |
+| **Profit before tax** | **₱2,395,615 (65%)** | **₱3,645,723 (56%)** | **₱392,294 (60%)** | **₱616,512 (53%)** |
+| Business tax | VAT –₱257,096 | VAT –₱391,036 | 3% PT –₱19,698 | 3% PT –₱35,147 |
+| Corporate income tax (20%) | –₱427,704 | –₱650,937 | –₱74,519 | –₱116,273 |
+| **Net profit** | **≈ ₱1.71M** | **≈ ₱2.60M** | **≈ ₱298,000** | **≈ ₱465,000** |
+| Net per month | ≈ ₱142,600 | ≈ ₱217,000 | ≈ ₱24,800 | ≈ ₱38,800 |
 
-Corporate income tax is 20% for small corporations (taxable income up to ₱5M, assets up to ₱100M). Each NCR column carries the full fixed hosting cost so it can stand alone. Excludes salaries, support staff, marketing, registration, legal and accounting.
+Each NCR column carries its own fixed hosting cost so it can stand alone. Excludes operating costs (marketing, staff, other operating, equipment), which section 8 adds.
 
-**If each partner runs 3 clients:** Philippines ≈ ₱12.3M revenue, ≈ ₱3.90M net (≈ ₱325,000 a month); NCR ≈ ₱2.20M revenue, ≈ ₱807,000 net (≈ ₱67,200 a month).
+**If each partner runs 3 clients:** Philippines ≈ ₱12.3M revenue, ≈ ₱3.97M net (25% corporate tax applies); NCR ≈ ₱2.20M revenue, ≈ ₱799,000 net.
 
 ## 6. Reading these numbers
 
-1. **Partners add ~44% of revenue at one client each**, and ~70% at three. Each partner client is worth ~₱779 a year in profit, so clients per partner is the number to track.
+1. **Partners add ~44% of revenue at one client each**, and ~70% at three. Each partner client is worth ~₱779 a year before operating costs, so clients per partner is the number to track.
 2. **Margin drops with partners (65% → 56%)** because partner runs are discounted (₱149) while AI cost per run is the same.
 3. **NCR stays under ₱3M**, so it pays 3% percentage tax; the national totals cross ₱3M and pay VAT.
 4. **Freelancers are not included.** If even a small share are BIR-registered and adopt Takatax, it's added revenue.
 
-## 7. Scenario: 1.5% of sole proprietors
+## 7. Scenario: 1.5% of sole proprietors, before operating costs
 
 Same assumptions as sections 3–5, with direct customers at **1.5%** instead of 0.1%. Partners unchanged (1,608 nationally, 288 in NCR).
 
@@ -102,25 +117,25 @@ Same assumptions as sections 3–5, with direct customers at **1.5%** instead of
 | | PH: direct only | PH: + partners (1 client) | NCR: direct only | NCR: + partners (1 client) |
 |---|---|---|---|---|
 | Revenue | ₱55,102,020 | ₱57,977,124 | ₱9,864,324 | ₱10,379,268 |
-| AI cost | ₱16,554,432 | ₱18,098,112 | ₱2,963,136 | ₱3,239,616 |
-| Total costs | ₱18,566,690 | ₱20,189,907 | ₱3,350,747 | ₱3,641,472 |
-| **Profit before tax** | **₱36,535,330 (66%)** | **₱37,787,217 (65%)** | **₱6,513,577 (66%)** | **₱6,737,796 (65%)** |
-| VAT | –₱5,756,193 | –₱6,056,539 | –₱1,030,470 | –₱1,084,263 |
-| Corporate income tax (25%) | –₱7,694,784 | –₱7,932,670 | –₱1,370,777 | –₱1,413,383 |
-| **Net profit** | **≈ ₱23.08M** | **≈ ₱23.80M** | **≈ ₱4.11M** | **≈ ₱4.24M** |
-| Net per month | ≈ ₱1.92M | ≈ ₱1.98M | ≈ ₱343,000 | ≈ ₱353,000 |
+| AI | ₱16,554,432 | ₱18,098,112 | ₱2,963,136 | ₱3,239,616 |
+| AI, fees, trials, cloud and storage | ₱18,556,845 | ₱20,176,341 | ₱3,329,580 | ₱3,620,110 |
+| **Profit before tax** | **₱36,545,175 (66%)** | **₱37,800,783 (65%)** | **₱6,534,744 (66%)** | **₱6,759,158 (65%)** |
+| VAT | –₱3,921,894 | –₱4,056,424 | –₱701,286 | –₱725,330 |
+| Corporate income tax (25%) | –₱8,155,820 | –₱8,436,090 | –₱1,458,364 | –₱1,508,457 |
+| **Net profit** | **≈ ₱24.47M** | **≈ ₱25.31M** | **≈ ₱4.38M** | **≈ ₱4.53M** |
+| Net per month | ≈ ₱2.04M | ≈ ₱2.11M | ≈ ₱364,600 | ≈ ₱377,100 |
 
-**At 3 clients per partner:** Philippines ≈ ₱63.7M revenue, ≈ ₱25.2M net; NCR ≈ ₱11.4M revenue, ≈ ₱4.50M net.
+**At 3 clients per partner:** Philippines ≈ ₱63.7M revenue, ≈ ₱27.0M net; NCR ≈ ₱11.4M revenue, ≈ ₱4.83M net.
 
 Reading it:
 - At 1.5%, **direct customers carry the business**; partners add only ~5% of revenue at one client each.
 - Taxable income is above ₱5M in every column, so **corporate income tax is 25%**, and all columns pay VAT.
-- **Costs not modelled become material at this size:** customer support staff, a larger hosting plan, and storage (1,691 Premium users × 15 GB ≈ 25 TB, the point where the strategy doc says to move older files to Cloudflare R2 or Backblaze B2). Salaries and marketing are still excluded.
-- 1.5% is 15 times the base case. Treat it as a growth target, not a year-one plan.
+- Operating costs (marketing, staff, other operating, equipment) are not included here; section 8 adds them.
+- 1.5% is 15 times the base case. Treat it as a growth target, not a year-one plan (see the 36-month plan in section 10).
 
 ## 8. Full profit and loss: cloud scaling and operating costs
 
-Adds to sections 5 and 7 (partners at 1 client each): cloud and storage costs that grow with the customer base, and operating costs as a share of revenue: **marketing 15%, other operating 5%** (electricity, travel, subscriptions such as CRM, phone dialer, email), **staff 10%, equipment 5%** (35% in total). Still the worst case for AI (every run full, half of documents unsure).
+Takes sections 5 and 7 (partners at 1 client each, cloud and storage scaling with the customer base) and adds operating costs as a share of revenue: **marketing 15%, other operating 5%** (electricity, travel, subscriptions such as CRM, phone dialer, email), **staff 10%, equipment 5%** (35% in total). Still the worst case for AI (every run full, half of documents unsure).
 
 **Cloud and storage on Takatax's side (monthly):**
 - Under 5,000 accounts: Supabase Pro with small compute (~$40) + Netlify Pro ($19) + storage at $0.021/GB + downloads above the 250 GB included at $0.09/GB.

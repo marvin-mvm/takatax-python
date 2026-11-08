@@ -4,7 +4,7 @@
 
 ## 1. What Takatax is
 
-A pay-as-you-go tax platform for Filipino self-filers, freelancers and small businesses, and a free working platform for the bookkeepers and CPAs who serve them.
+A pay-as-you-go tax platform for Filipino sole proprietors and other self-filers, and a free working platform for the bookkeepers and CPAs who serve them. The primary target is sole proprietors (operating micro businesses); freelancers are upside, since there's no official count of them. Market sizing and projections: [`MARKET_RESEARCH.md`](MARKET_RESEARCH.md).
 
 - **For taxpayers:** upload your COR, invoices, receipts and Form 2307s; get every return's figures line by line (monthly 0619-E for withholding agents, quarterly 1601-EQ / 2551Q / 1701Q, and the annual return), the SAWT schedule, and a tracker of your tax year.
 - **For bookkeepers and CPAs:** a free platform to manage clients, meet new ones and get discounted filings.
@@ -30,7 +30,9 @@ Also encoded: the 2023+ graduated table (2018–2022 kept for back years), perce
 
 | Segment | Receipts matter? | Real pain |
 |---|---|---|
-| 8% freelancers (likely the majority; verify) | No | Tracking income, collecting 2307s, SAWT, cumulative math |
+| **Sole proprietors (primary target; ~1.13M operating micro businesses)** | Depends on tax option | Monthly and quarterly forms, 2307s, receipts if itemized |
+| Withholding agents (clinics, shops paying rent or contractors) | Yes | Monthly 0619-E and quarterly 1601-EQ on top of their own returns |
+| 8% freelancers (upside; no official count) | No | Tracking income, collecting 2307s, SAWT, cumulative math |
 | Foreign-client freelancers (Upwork, Payoneer, Wise) | No | Income is in bank/e-wallet statements, not invoices; no 2307s |
 | Graduated + OSD | No | The above plus percentage tax |
 | Itemized: clinics, small businesses | Yes | Encoding hundreds of receipts; deductibility and caps |
@@ -45,7 +47,7 @@ The upload accepts everything; the engine explains which documents count and why
 **The COR is required before any run.** It sets the profile and the trial key.
 
 **Free trial:** one per TIN. COR + 10 documents with **full results**, effectively "your first quarter free". Why it's safe:
-- AI cost per trial is about ₱1.
+- AI cost per trial is about ₱3.50 (worst case).
 - The law allows one TIN per person, so for honest users one trial per TIN means one per taxpayer.
 - A COR image *can* be edited and can't be checked against the BIR, but forging one for a ₱199 benefit isn't worth it (and is a crime).
 - Emergency brake: a daily cap on trials across all users, plus spending limits and alerts on AI accounts.
@@ -93,7 +95,7 @@ Model names never appear in the product or pricing; they change too often.
 | Self-filer | CPA review (optional) | +₱500–1,000 per review |
 | Self-filer | Extra storage (storage only, no reading) | ₱250 per 5 GB per month |
 | Self-filer | **Premium (the only monthly plan)** | **₱800/month: 15 GB storage + 300 documents read** |
-| Bookkeeper / CPA | Filings for clients | Discounted, e.g. ₱149–169 |
+| Bookkeeper / CPA | Parse runs for clients | Discounted: ₱149 per run (used in projections) |
 | Bookkeeper / CPA | Boost in search results | e.g. ₱99 per 7 days |
 | Lenders, banks | Ads (section 9) | Per placement |
 
@@ -115,7 +117,8 @@ Inputs: Gemini 3 Flash $0.50 / $3 per million tokens (input / output); Claude Ha
 | Haiku | ~₱0.05 |
 | Pro, thinking low | ~₱0.62 |
 | **Blended, typical** (10% re-read by Haiku, 4% reach Pro) | **~₱0.20** |
-| **Blended, worst case** (50% re-read by Haiku, 20% reach Pro) | **~₱0.32** |
+| **Blended, 80-20** (20% re-read by Haiku, 8% reach Pro) | **~₱0.23** |
+| **Blended, worst case 50-50** (50% re-read by Haiku, 20% reach Pro) | **~₱0.32** |
 
 | Product (worst case unless stated) | Revenue after fee | Cost | Profit | Margin |
 |---|---|---|---|---|
@@ -127,13 +130,11 @@ Inputs: Gemini 3 Flash $0.50 / $3 per million tokens (input / output); Claude Ha
 | Free trial (COR + 10 documents) | — | ~₱3.50 | — | customer acquisition |
 | Free 300 MB per user | — | ~₱0.40/month | — | 10,000 full users ≈ ₱4,000/month |
 
-**12-month example** (900 regular users × 4 full runs, 100 Premium users × 12 full months, 50 users with 5 GB extra storage, worst case): revenue ₱1,826,400; AI ₱403,200 (3,600 runs × ₱80 + 1,200 months × ₱96); payment fees, storage, hosting and trials ~₱113,000; profit before tax ~₱1,310,000 (72%); after 3% percentage tax and ~20% corporate income tax, ~₱1.0M net (~₱83,700 a month). Excludes salaries, marketing, registration, legal and accounting.
+**Projections:** see [`MARKET_RESEARCH.md`](MARKET_RESEARCH.md) for market size, the partner channel, the full profit and loss with operating costs (marketing 15%, other operating 5%, staff 10%, equipment 5%), the 50-50 vs 80-20 parsing split and the 36-month plan. Headline: at 0.1% of sole proprietors plus partners, ≈ ₱910,000 net a year in the worst case (≈ ₱1.44M at 80-20); at 1.5%, ≈ ₱11.25M (≈ ₱14.68M at 80-20); the 36-month plan reaches 15,779 customers and ≈ ₱8.13M cumulative net. Takatax itself moves from 3% percentage tax to **VAT once revenue passes ₱3M**; decide whether prices are VAT-inclusive (assumed in the projections) or VAT is added on top once registered.
 
-If regular users run monthly (900 × 12 runs) instead: revenue ~₱3.26M, profit before tax ~₱2.13M (65%). That crosses the **₱3M VAT threshold**: Takatax must register for VAT (12%) instead of paying 3% percentage tax, ~₱340,000 VAT on that revenue if prices stay VAT-inclusive; net after VAT and ~20% corporate income tax ~₱1.43M (~₱119,000 a month). Decide whether prices are VAT-inclusive or VAT is added on top once registered.
+**Photo prep before upload (built: `web/photo-prep/`):** rotates phone photos upright, shrinks them to 2,000 px, applies a gentle contrast boost and flags blurry, dark or glary photos for a retake, all in the browser at no cost. It lowers the share of documents needing re-reads, which moves the parsing split toward 80-20. Auto-crop and straightening come later with a native app (Android ML Kit Document Scanner, iOS VisionKit).
 
-A free photo-quality check at upload (blur, glare, darkness) with an instant retake prompt, plus automatic on-device cropping and straightening, lowers the share of documents needing re-reads. It runs automatically; users only retake flagged photos.
-
-Fixed: Supabase Pro ~$25/month (~₱1,575, includes 100 GB storage), covered by about 9 filings a month. Biggest uncertainty: how many thinking tokens Pro uses, and what share of documents need it. Both are measured in the model test.
+Fixed: Supabase Pro ~$25/month (~₱1,575, includes 100 GB storage), covered by about 9 parse runs a month; cloud and storage scale with accounts as described in MARKET_RESEARCH.md section 8 (~$117/month at ~2,700 accounts, ~$753/month at ~18,500). Biggest uncertainty: how many thinking tokens Pro uses, and what share of documents need it. Both are measured in the model test.
 
 **Storage provider:** stay on Supabase Storage. It shares login and access rules with the database (each account sees only its own TIN's files) and has a Singapore region. Alternatives are cheaper per GB (Cloudflare R2 ~$0.015 with free downloads; Backblaze B2 ~$0.006) but save only pesos at this scale (~₱800/month even at 1 TB). Revisit when stored files reach several terabytes: move older archived files to R2 or B2 (both S3-compatible). Check region options for Data Privacy Act cross-border notices.
 
@@ -148,6 +149,7 @@ Free to join and use, no subscription. They keep 100% of their own fees, paid di
 - **Safety:** in-app chat with a report button; standing warnings never to share passwords; fast suspension of reported accounts.
 - **Partner obligations:** business registration; BIR tax-agent accreditation if they file for clients for a fee (their legal duty, declared at sign-up); client consent required; client data stays in Takatax.
 - **Cold start:** recruit bookkeepers first. Each brings existing clients, so the directory launches populated.
+- **Targets used in projections:** 20% of BIR-accredited tax agents (~1,072 of 5,358) plus CPAs at half that (~536): ~1,608 partners nationally, ~288 in NCR.
 
 ## 8. Community: anonymous questions, bookkeeper answers
 
@@ -212,6 +214,8 @@ A free public space where taxpayers ask for help and verified bookkeepers and CP
 - **AI APIs:** document reading only, called from Supabase functions, never the browser.
 - **PayMongo or Xendit:** checkout; their webhook marks runs paid.
 
+- **Photo prep:** runs in the user's browser before upload (`web/photo-prep/`, built and tested).
+
 Plan: port the Python engine and tests in this repo to TypeScript for Supabase Edge Functions. Photos upload straight from the browser to private storage; each document is read by its own function call (avoids size and time limits) with live progress; results are readable only once the run is paid (enforced by database rules, not the browser).
 
 ## 13. Timing
@@ -226,9 +230,12 @@ Plan: port the Python engine and tests in this repo to TypeScript for Supabase E
 
 ## 14. Next steps
 
-1. Survey 50 target users and 10 bookkeepers: tax option, documents per quarter, how they're paid, what they pay today.
-2. Collect 200 consented documents; build the model test; pick the reader and escalation models.
-3. Port the engine to TypeScript; set up Supabase (schema, storage rules, paywall rules) and Netlify.
-4. Build per-field confidence, escalation and the review screen.
+Done: tax rules engine prototype (Python, tested), receipt-reading prototype (single Claude model), UI preview, photo prep (`web/photo-prep/`), market sizing and projections.
+
+1. Survey 50 sole proprietors and 10 bookkeepers: tax option, documents per month, how they file today, what they pay, likely churn.
+2. Collect 200 consented documents; build the model test (Flash → Haiku → Pro); measure the real parsing split and tune photo-prep thresholds.
+3. Port the engine to TypeScript; set up Supabase (schema, storage rules, paywall rules) and Netlify; wire photo prep into the upload.
+4. Build per-field confidence, the arithmetic checks, escalation and the review screen; add 0619-E and 1601-EQ to the engine.
 5. CPA review of the engine; lawyer review of the legal checklist.
 6. Choose a payment provider; replace the dev payment stub with checkout and a verified webhook.
+7. Plan year-1 funding: the 36-month plan's percentage-based costs understate early salaries, equipment and launch marketing.
