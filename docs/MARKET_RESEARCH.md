@@ -157,7 +157,7 @@ VAT here is output VAT (12/112 of VAT-inclusive prices) minus input VAT on VAT-a
 
 Reading it:
 - **Operating costs take 35% of revenue.** The business is profitable at every size, including the worst case at 0.1%.
-- **AI cost is the swing factor.** In the worst case it's ~31–40% of revenue; halving it raises net profit by roughly half to double. The photo-quality check and the 250/300-document caps are what keep it down.
+- **AI cost is the swing factor.** In the worst case it's ~31–40% of revenue; halving it raises net profit by about 50% (at 1.5%) to 100–140% (at 0.1%). The photo-quality check and the 250/300-document caps are what keep it down.
 - **Cloud and storage stay small**: about 1% of revenue nationally, even at ~35 TB of stored files (4% in the small NCR-only case, where the fixed hosting cost weighs more).
 - **Marketing at 15% of revenue** is still the largest operating cost and the main lever for growing from 0.1% toward 1.5%.
 
