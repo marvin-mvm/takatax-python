@@ -1,81 +1,169 @@
-# Takatax: product and strategy notes
+# Takatax: product and strategy
 
-*Review of the original brief, November 2026. Figures marked "verify" need checking against a primary source before launch.*
+*Living plan, last updated November 2026. Figures marked "verify" need checking against a primary source before launch. Nothing here is legal advice; items in section 10 need a Philippine lawyer.*
 
-## 1. Verdict
+## 1. What Takatax is
 
-The core idea is sound. Pay-per-filing pricing, upload instead of typing, and output that matches the BIR form are a real gap for Filipino freelancers and professionals. But the brief has the tax logic wrong in several places, and fixing it changes **who the product is for and what they upload**:
+A pay-as-you-go tax platform for Filipino self-filers, freelancers and small businesses, and a free working platform for the bookkeepers and CPAs who serve them.
 
-> For most freelancers (8% or 40% OSD filers), expense receipts change nothing. Their tax depends only on income and Form 2307s. The receipt shoebox matters only to the itemized-deduction segment: doctors and dentists with clinics, and small businesses with real costs.
+- **For taxpayers:** upload your COR, invoices, receipts and Form 2307s; get your 1701Q / 2551Q figures line by line, the SAWT schedule, and a tracker of your tax year.
+- **For bookkeepers and CPAs:** a free platform to manage clients, meet new ones and get discounted filings.
+- **What Takatax never does:** file returns, touch the BIR's software, or hold money between taxpayers and bookkeepers. Users (or their accredited bookkeepers) file themselves.
 
-So keep the "dump everything" UX. Have the engine sort what counts and **say why** ("you uploaded 45 receipts; under the 8% option none of them reduce your tax"). Build the paid product around income + 2307s + the cumulative math + the SAWT, and treat expense receipts as an upsell for itemized filers.
+**No subscriptions.** Filipinos prefer paying per use, so everything is pay-as-you-go. Subscriptions are not considered for at least five years, and only for selected services if ever.
 
-## 2. Corrections to the brief
+## 2. Tax logic: corrections to the original brief
 
-| Brief says | Actually | What the code does |
+| Brief said | Correct rule | Encoded in |
 |---|---|---|
-| Meals can be claimed under OSD but not 8% | **Neither** 8% nor OSD uses receipts. OSD is a flat 40% of gross (gross *income* for sellers of goods). Only itemized deductions use receipts. Client meals are "representation", capped at 1% of net revenue (services) or 0.5% of net sales (goods), per RR 10-2002. Personal meals are never deductible. | `rules/engine.py` `totals()` ignores expenses unless the regime is itemized, and applies the R&E cap. `validation.py` rejects expense receipts for 8%/OSD filers with an explanation. |
-| "Your 2551Q / 1701Q calculation is ready" | **8% filers don't file 2551Q**: the 8% is in lieu of both graduated income tax and percentage tax. VAT-registered taxpayers file 2550Q instead. | `_compute_2551q` returns `required=False` with the reason. |
-| Quarterly calculation (implied: per quarter) | **1701Q is cumulative** (Jan 1 to the end of the quarter, minus earlier payments and credits). **There is no Q4 1701Q**: Q4 goes in the annual 1701/1701A, due April 15. 2551Q *is* per quarter and is filed for all four quarters. | `run_quarter` computes year-to-date. It either estimates prior payments from the documents or takes `Carryover` figures from the user's filed returns. |
-| Generate Alphalist .DAT files | For your users (payees), the attachment is the **SAWT** (Summary Alphalist of Withholding Taxes), listing the 2307s they claim. QAP/1604-E alphalists are for withholding agents, not your users. | `sawt_rows()` builds the schedule; `/runs/{id}/sawt.csv` exports it. The `.DAT` writer is deliberately **not** guessed: take the exact layout from BIR's current Alphalist Data Entry/Validation Module output before building it. |
-| Users upload Official Receipts | Since the EOPT Act (RA 11976, 2024), the **invoice** is the primary document for both goods and services. ORs are supplementary. Users will still have both. | The extraction prompt handles invoices, ORs and cash register receipts. |
-| Map to "Box 14A, Box 18" | Item numbers change between form versions. | Lines carry the **label printed on the form**. Add item numbers only after checking the current eBIRForms version (verify). |
-| COR sets the rules engine | The COR reliably gives TIN, RDO, VAT vs non-VAT and tax types. The **8% election often isn't on it**: it's made on the Q1 return. OSD vs itemized is never on the COR. | The COR pre-fills the profile, and 8% is accepted only when the COR says so explicitly. Otherwise the user picks their option, a one-tap question. |
-| Claude 3.5 Sonnet / GPT-4o-mini | Both are superseded. | `ClaudeExtractor` defaults to `claude-sonnet-5-5` (override with `TAKATAX_MODEL`). See cost notes below. |
+| Meals can be claimed under OSD but not 8% | Neither 8% nor OSD uses receipts. OSD is a flat 40% of gross (gross *income* for sellers of goods). Only itemized deductions use receipts. Client meals are "representation", capped at 1% of net revenue (services) or 0.5% of net sales (goods), RR 10-2002. Personal expenses are never deductible. | `rules/engine.py` `totals()`, `rules/validation.py` |
+| "Your 2551Q / 1701Q is ready" for everyone | 8% filers don't file 2551Q; the 8% replaces percentage tax. VAT-registered taxpayers file 2550Q. | `_compute_2551q` |
+| Quarterly = per quarter | 1701Q is cumulative (Jan 1 to quarter end). No Q4 1701Q: Q4 goes in the annual 1701/1701A (April 15). 2551Q is per quarter, all four quarters. | `run_quarter`, `Carryover` |
+| Generate Alphalist .DAT | For payees, the attachment is the SAWT. The `.DAT` layout must come from the BIR's current Alphalist module, not guessed. | `sawt_rows()`, CSV export |
+| Official Receipts | Since the EOPT Act (RA 11976, 2024) the invoice is the primary document; ORs are supplementary. | Extraction prompt |
+| "Box 14A, Box 18" | Item numbers change between form versions; output uses the printed line labels. Add numbers only after checking the current form. | Form lines |
+| COR sets the rules engine | The COR gives TIN, RDO, VAT status, tax types and line of business. The 8% election is often not on it; OSD vs itemized never is. User confirms. | `suggested_regime()` |
 
-Also encoded: the 2023+ graduated table (the 2018 to 2022 table is kept for back years), the percentage tax rate of 1% from Jul 2020 to Jun 2023 and 3% after, the ₱250k reduction only for purely self-employed 8% filers, the ₱3M ceiling for 8%/non-VAT, and the 1701Q (May/Aug/Nov 15) and 2551Q (25 days after quarter end) deadlines.
+Also encoded: the 2023+ graduated table (2018–2022 kept for back years), percentage tax 1% from Jul 2020 to Jun 2023 and 3% after, the ₱250k reduction only for purely self-employed 8% filers, the ₱3M ceiling, and the 1701Q / 2551Q deadlines.
 
-## 3. Segments: who uploads what
+## 3. Segments
 
-| Segment | Files | Receipts matter? | Real pain | Willingness to pay |
-|---|---|---|---|---|
-| **8% freelancers** (likely the majority; verify with a survey) | 1701Q x3 + annual | No | Tracking income across clients and platforms; collecting 2307s; SAWT; the cumulative math | ₱149 to ₱199/run |
-| **Foreign-client freelancers** (Upwork, Payoneer, Wise, PayPal) | same | No | Income isn't on invoices at all; it's in **bank and e-wallet statements**. There are no 2307s. | Same, plus a big "am I even compliant?" worry |
-| **Graduated + OSD** | 1701Q x3 + 2551Q x4 + annual | No | Same as 8%, plus percentage tax and 2307s with percentage tax withheld | ₱199 |
-| **Itemized: clinics, small businesses** | same | **Yes**, the shoebox | Encoding hundreds of receipts; knowing what's deductible; caps | ₱349 to ₱499/run (the brief's pitch fits here) |
+| Segment | Receipts matter? | Real pain |
+|---|---|---|
+| 8% freelancers (likely the majority; verify) | No | Tracking income, collecting 2307s, SAWT, cumulative math |
+| Foreign-client freelancers (Upwork, Payoneer, Wise) | No | Income is in bank/e-wallet statements, not invoices; no 2307s |
+| Graduated + OSD | No | The above plus percentage tax |
+| Itemized: clinics, small businesses | Yes | Encoding hundreds of receipts; deductibility and caps |
+| Bookkeepers and CPAs | Yes, for clients | Volume: many clients, same deadlines |
 
-Roadmap implication: **statement ingestion** (GCash, Maya, BPI/BDO PDFs, Payoneer and Wise exports) is probably worth more than better receipt OCR for the largest segment.
+The upload accepts everything; the engine explains which documents count and why ("under the 8% option, none of these 45 receipts reduce your tax").
 
-## 4. Pricing and unit economics
+## 4. Accounts, trial and tracker
 
-Filings per year for a non-VAT individual: 3 x 1701Q + 4 x 2551Q (none for 8%) + 1 annual ITR. Suggested ladder, still well under any subscription:
+**One account per TIN.** Each account belongs to the taxpayer (their email/phone). Data, payments and history stay with that account. A TIN can't be split across accounts, and an account can't hold several TINs.
 
-- **Quarter run** ₱199: the 1701Q and 2551Q for one quarter.
-- **Q4 percentage tax only** ₱99: due Jan 25.
-- **Annual ITR (1701A)** ₱499: the highest-intent moment of the year (April). Not built yet; next priority.
-- **Season pass** ₱799/year: everything. Its main purpose is to anchor the per-run prices as fair.
-- **Itemized tier**: +₱150/run when expense receipts are counted.
+**The COR is required before any run.** It sets the profile and the trial key.
 
-**AI cost per file (estimate; measure on real traffic):** a 2000px receipt photo is roughly 2 to 5k input tokens, plus about 1k of output and thinking. On Claude Sonnet 5.5 ($2 / $10 per million tokens) that's about **$0.01 to $0.02 per file**, or **$0.50 to $1.00 for 50 files (about ₱30 to ₱60)**. At ₱199, after payment fees (verify PayMongo/Xendit GCash rates, typically a few percent), gross margin is roughly **65 to 80%**. That's lower than the brief's 85 to 90%, but healthy. Two levers:
+**Free trial:** one per TIN. COR + 10 documents with **full results**, effectively "your first quarter free". Why it's safe:
+- AI cost per trial is about ₱1.
+- The law allows one TIN per person, so for honest users one trial per TIN means one per taxpayer.
+- A COR image *can* be edited and can't be checked against the BIR, but forging one for a ₱199 benefit isn't worth it (and is a crime).
+- Emergency brake: a daily cap on trials across all users, plus spending limits and alerts on AI accounts.
 
-1. **Claude Haiku 5.5** ($0.10 / $0.50) is about 20x cheaper. Switch only after it matches Sonnet on a labelled eval set: 200+ real, consented PH receipts and 2307s, including faded thermal paper, handwritten ORs and crumpled photos.
-2. **Message Batches** (50% off) if users accept "results by email within the hour".
+**Tracker (free, always):** profile from the COR, deadline calendar and reminders, what was filed and paid this year, running income against the ₱3M limit. It's the reason to come back: Q2 only needs new documents because Q1 is stored, and the April annual return is built from the year's data.
 
-## 5. Risks and must-dos before launch
+**Privacy duties from storing data across quarters:** keep extracted figures, delete photos (unless the user opts into the archive, section 9), clear consent, a stated retention period, real account deletion, and database rules so each account only ever sees its own TIN.
 
-- **Data Privacy Act (RA 10173):** TINs and income are personal information. You need a privacy notice, explicit consent (including for cross-border processing by an offshore AI API), processor agreements, and an NPC registration check. Raw images are never stored: the API reads, extracts and drops them. Keep it that way, and add a TTL on run results.
-- **Liability:** position it as a *computation tool*, not tax advice (the disclaimer ships with every result). Show every excluded document and the reason. Consider a **"CPA review" add-on** (₱500 to ₱1,000, revenue share with partner CPAs). It answers the trust objection and gives you a distribution channel.
-- **Extraction errors:** the rules engine is deterministic and unit-tested. Extraction is not, so low-confidence reads are flagged for review, never silently counted. Track extraction accuracy as a release gate.
-- **Rule changes:** rates live in one file (`rules/rates.py`) as dated tables, so past quarters stay reproducible.
-- **Competitive response:** incumbents can add per-run pricing. Your moat is distribution, trust and **carryover**: once a user's Q1 figures are stored, their Q2 and Q3 runs need only new documents (`Carryover` is already supported).
+## 5. How documents are read
 
-## 6. Go-to-market timing
+**Pay before any AI runs.** Every AI call checks on the server that the run is paid (or is the user's one trial). Free features (calculator, upload, file count) cost nothing to abuse.
 
-Today is **Nov 6, 2026**. The Q3 1701Q is due **Nov 15**, too soon to launch for. The next windows:
+| Tier | Reading | User sees |
+|---|---|---|
+| **Standard** | Gemini Flash reads every document and scores each field (amount, TIN, date, type). Unsure fields go to a stronger model automatically, at no extra charge. | Flagged fields only |
+| **Double-checked** (+₱99) | Two independent models read every document; disagreements are flagged. | More issues caught |
+| **CPA-reviewed** (optional add-on) | A partner CPA reviews the result. | Human sign-off |
+
+**User review screen** (all tiers): a scrollable card per doubtful document, with the photo, the fields read, and the unsure field highlighted; "Looks right" or "Fix it". What the user types replaces the AI's reading.
+
+Model names never appear in the product or pricing; they change too often.
+
+**Per-run limits:** max ~150 photos, 10 MB each, two re-uploads per paid run. AI accounts have hard spending caps.
+
+**Choosing models:** test on 100–200 real, consented documents (faded thermal receipts, handwritten ORs, 2307s). Score exact matches on amounts, TINs, dates and type, and how often a model admits uncertainty when wrong. Pick the cheapest pair (reader + escalation) that clears ~98% on amounts and TINs. Candidates: Gemini Flash, a Groq-hosted vision model, Claude Haiku 5.5; escalation: Claude Sonnet 5.5 or Gemini Pro. Use paid API tiers only (free tiers may use inputs for training).
+
+**Estimated AI cost per 50-photo run:** about ₱5–10 with a cheap reader plus escalation, versus ₱30–60 if everything went to a top model.
+
+## 6. Pricing (all pay-as-you-go)
+
+| Who | Pays for | Price idea |
+|---|---|---|
+| Self-filer | Quarterly filing (1701Q + 2551Q) | ₱199 |
+| Self-filer | Annual return (1701A) | ₱499 |
+| Self-filer | Double-checked / CPA-reviewed | +₱99 / +₱500–1,000 |
+| Bookkeeper / CPA | Filings for clients | Discounted, e.g. ₱149–169 |
+| Bookkeeper / CPA | Boost in search results | e.g. ₱99 per 7 days |
+| Bookkeeper / CPA | Sending an offer to a help request | e.g. ₱30–50 per offer |
+| Lenders, banks | Ads (section 9) | Per placement |
+
+Money-back if documents can't be read. Payments via PayMongo or Xendit (GCash, Maya); compare fees.
+
+## 7. Bookkeeper and CPA platform
+
+Free to join and use, no subscription. They keep 100% of their own fees, paid directly by their clients.
+
+- **Client access:** the client owns their account and taps "Give my bookkeeper access". The bookkeeper works inside each client's separate account, every action is logged, and the client can revoke access. No password sharing.
+- **Verified badge:** shows exactly what was checked: BIR tax-agent accreditation number, PRC licence for CPAs, business registration, ID, and the date checked. Re-check on expiry. Competence is left to reviews.
+- **Reviews:** only from clients linked to the bookkeeper who completed a filing. Bookkeepers can reply publicly. No tax figures in reviews.
+- **Boosts:** labelled "Sponsored"; only bookkeepers above a minimum rating (e.g. 4.0★) can buy them; organic ranking stays by rating, reviews and location (city / RDO).
+- **Safety:** in-app chat with a report button; standing warnings never to share passwords; fast suspension of reported accounts.
+- **Partner obligations:** business registration; BIR tax-agent accreditation if they file for clients for a fee (their legal duty, declared at sign-up); client consent required; client data stays in Takatax.
+- **Cold start:** recruit bookkeepers first. Each brings existing clients, so the directory launches populated.
+
+## 8. Help requests (taxpayers looking for a bookkeeper)
+
+Tax returns and government IDs are **sensitive personal information** under the Data Privacy Act, so no searchable list of taxpayers is ever sold or shown.
+
+1. A taxpayer opts in with a separate toggle (off by default, withdrawable) and posts a request, sharing only what they choose: city/RDO, type (e.g. freelancer, 8%), what they need, and a broad size band ("under ₱1M a year"). Never TIN, exact income or returns.
+2. Bookkeepers see anonymous requests and pay a small fee to send an offer. Max 5 offers per request.
+3. The taxpayer compares offers, ratings and reviews, and accepts one. Only then are contact details shared.
+
+## 9. Data, lenders and future features
+
+**Income proof for users:** with a tap, a user shares a summary of their filed income with a lender, bank, landlord or embassy. Takatax charges nothing for this and doesn't take part in the lending; the user and lender deal directly. The summary states what it is: figures matching the documents and returns the user filed through Takatax (stronger when the BIR filing confirmation is attached). Not a legal document; a reliable cross-check. Confirm RA 9510 (Credit Information Corporation) and lender rules before formal lender partnerships.
+
+**Trends and insights:** aggregated, anonymous trends: income by industry and region, 8% vs OSD choices, seasonality. Industry comes free from the COR's line of business (PSIC). Rules:
+- separate opt-in consent for research use
+- aggregates only; suppress any group under 10–20 people
+- compare the same taxpayers over time and publish medians, so platform growth isn't mistaken for business growth
+- publish methodology and sample size with every figure; position it as complementary to official data and offer it to BIR, DOF and PSA
+
+**Future features (after the core is solid):**
+- Opt-in document archive for invoices and receipts (businesses must keep records for several years; verify the current period)
+- Bank and e-wallet statement import for freelancers paid by foreign clients
+- Contextual ads from lenders and banks (by page context, not tax data; advertisers responsible for BSP/SEC ad rules)
+- Simple business tools: inventory, procurement, invoicing
+
+## 10. Ruled out for now
+
+| Idea | Why not now |
+|---|---|
+| **Hosted Windows VM running eBIRForms with an AI agent** | Using eBIRForms commercially likely needs BIR approval under IP Code Sec. 176. Windows licensing for public users adds ~₱580 per user per month (Azure Virtual Desktop, external users; verify). Bookkeepers already have Windows. If ever revisited: a generic cloud PC, the user installs eBIRForms and presses Submit, time-based pricing, and a BIR ruling first. |
+| **TSP certification (filing through Takatax)** | Requires registering as a provider and certifying each form's file format with the BIR (eTSPCert, RMO 8-2019, RMC 64-2021). Possible later; the bookkeeper model covers filing without it. |
+| **Selling personal data** | Sensitive personal information; destroys user trust. Users share their own data, by choice. |
+
+## 11. Legal checklist before launch
+
+- Data Privacy Act: privacy notice, separate consents (processing, AI reading, research use, help requests, archive), NPC registration check, processor agreements with AI and cloud providers, breach procedure.
+- Disclaimer on every result: a computation tool, not tax advice. Never call the product a "tax advisor".
+- Bookkeeper partner terms (accreditation, consent, no password sharing).
+- Marketplace terms: reviews, boosts labelled as sponsored, chat conduct, suspension.
+- A Philippine tax lawyer to review the above, and a CPA to review `rules/engine.py` against 10 real filed returns.
+
+## 12. Tech stack
+
+- **Netlify:** the website, deployed from GitHub.
+- **Supabase:** login, database, private file storage, backend functions, secrets (Singapore region).
+- **AI APIs:** document reading only, called from Supabase functions, never the browser.
+- **PayMongo or Xendit:** checkout; their webhook marks runs paid.
+
+Plan: port the Python engine and tests in this repo to TypeScript for Supabase Edge Functions. Photos upload straight from the browser to private storage; each document is read by its own function call (avoids size and time limits) with live progress; results are readable only once the run is paid (enforced by database rules, not the browser).
+
+## 13. Timing
 
 | Date | Event | Play |
 |---|---|---|
-| Jan 25, 2027 | Q4 2551Q | Soft launch with OSD/graduated users (cheap ₱99 product, low risk) |
-| **Apr 15, 2027** | **Annual ITR + Q1 regime choice season** | Main launch: annual 1701A + **free "8% vs OSD vs itemized" calculator** (`/regime-compare`) as the lead magnet |
-| May 15, 2027 | Q1 1701Q; the 8% election is locked in | Convert calculator users |
-| Aug 15 / Nov 15 | Q2 / Q3 1701Q | Retention via carryover + deadline SMS/email reminders |
+| Now | — | Launch the free 8% vs OSD calculator (no server, no AI cost) to collect interest |
+| Jan 25, 2027 | Q4 2551Q | Soft launch with OSD/graduated filers; recruit the first bookkeepers |
+| **Apr 15, 2027** | **Annual return season** | Main launch: annual 1701A, trial, tracker |
+| May 15, 2027 | Q1 1701Q; 8% choice locked for the year | Convert calculator users |
+| Aug 15 / Nov 15 | Q2 / Q3 1701Q | Retention through the tracker and reminders |
 
-Channels: Filipino freelancer Facebook groups and communities, professional associations (dental, medical, real-estate broker groups), CPA partners, and short "8% vs OSD explained" videos. The deadline calendar is your content calendar.
+## 14. Next steps
 
-## 7. Validate next (cheap, before more code)
-
-1. Survey 50 target users: which regime are they on, how many 2307s do they get, how do they get paid (local clients vs foreign platforms), and what do they pay today?
-2. Collect 200 consented real documents; build the extraction eval; decide Sonnet vs Haiku.
-3. Get a CPA to review `rules/engine.py` against 10 real filed returns (paid engagement, also a channel partner).
-4. Confirm the SAWT `.DAT` layout from BIR's current module, and the current form-item numbering.
-5. Pick a payment provider (PayMongo or Xendit for GCash/Maya) and replace `/dev-pay` with checkout + a signed webhook.
+1. Survey 50 target users and 10 bookkeepers: tax option, documents per quarter, how they're paid, what they pay today.
+2. Collect 200 consented documents; build the model test; pick the reader and escalation models.
+3. Port the engine to TypeScript; set up Supabase (schema, storage rules, paywall rules) and Netlify.
+4. Build per-field confidence, escalation and the review screen.
+5. CPA review of the engine; lawyer review of the legal checklist.
+6. Choose a payment provider; replace the dev payment stub with checkout and a verified webhook.
