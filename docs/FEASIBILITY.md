@@ -132,6 +132,8 @@ Research queries use precomputed aggregates, not AI, so their running cost is ho
 | Research subscriptions (MCP) | ₱0 | ₱703,565 | ₱1,751,635 | ₱2,455,200 | 5.0% |
 | **Total** | **₱2,681,223** | **₱10,920,814** | **₱35,533,070** | **₱49,135,106** | 100% |
 
+**Future stream (not in these figures):** a premium monthly newsletter anyone can subscribe to, Takatax user or not, with the same monthly industry details in a fixed, general format. The MCP server stays the granular option for advanced users, possibly moving to pay-as-you-go pricing. It would add revenue on top of this plan.
+
 Three income streams beyond parsing: **boosts** (~₱1.85M), **research subscriptions** (~₱2.46M over two years of operation) and **lender and bank ads** (~₱189,000). Together ~9.2% of revenue. Ads are small at Philippine rates and better treated as a partnership channel.
 
 ### Profit and loss, worst case (50-50)

@@ -190,6 +190,8 @@ A free public space where taxpayers ask for help and verified bookkeepers and CP
 - methodology and sample size with every figure; subscriber terms forbid re-identification; every query logged
 - pricing: ₱2,500/month academic, ₱9,900/month professional (below Statista Starter at ~₱12,500)
 
+**Future stream (not modelled):** a premium monthly newsletter anyone can subscribe to, Takatax user or not, with the same monthly industry details in a fixed, general format. The MCP server stays the granular option for advanced users, possibly moving to pay-as-you-go pricing.
+
 **Quarterly industry report (free):** a general report each quarter (top-growing and slowing industries, national only, no locations) for press, partners and credibility; it also markets the paid research access. Position it as complementary to official data and offer it to BIR, DOF and PSA.
 
 **Future features (after the core is solid):**

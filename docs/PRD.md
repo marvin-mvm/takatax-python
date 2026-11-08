@@ -153,6 +153,8 @@ Direct customers follow a **900 : 100 split** (90% regular, 10% Premium), with *
 | **Secondary:** lender and bank ads | Advertiser | ~₱150 per 1,000 sold impressions | From month 7; contextual; assumed 12 ad views per account per month, 60% sold |
 | **Third:** research access (MCP) | Research subscriber | ₱2,500/month academic; ₱9,900/month professional | From month 13; assumed 3 subscribers rising to 30 by month 36, half academic, half professional (average ₱6,200) |
 
+**Future stream (not modelled):** a premium monthly newsletter anyone can subscribe to, Takatax user or not, with the same monthly industry details in a fixed, general format. The MCP server stays the granular option for advanced users, possibly moving to pay-as-you-go pricing.
+
 Research pricing is set below the main international benchmark (Statista Starter at about $199 ≈ ₱12,500 per month) because the dataset is narrower and Philippine-only, and below for academic buyers.
 
 **Headline projections** (36 months, every run maxed; full model in FEASIBILITY.md):
