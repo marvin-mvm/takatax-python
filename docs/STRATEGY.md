@@ -129,7 +129,9 @@ Inputs: Gemini 3 Flash $0.50 / $3 per million tokens (input / output); Claude Ha
 
 **12-month example** (900 regular users × 4 full runs, 100 Premium users × 12 full months, 50 users with 5 GB extra storage, worst case): revenue ₱1,826,400; AI ₱403,200 (3,600 runs × ₱80 + 1,200 months × ₱96); payment fees, storage, hosting and trials ~₱113,000; profit before tax ~₱1,310,000 (72%); after 3% percentage tax and ~20% corporate income tax, ~₱1.0M net (~₱83,700 a month). Excludes salaries, marketing, registration, legal and accounting.
 
-A free photo-quality check at upload (blur, glare, darkness) with an instant retake prompt lowers the share of documents needing re-reads.
+If regular users run monthly (900 × 12 runs) instead: revenue ~₱3.26M, profit before tax ~₱2.13M (65%). That crosses the **₱3M VAT threshold**: Takatax must register for VAT (12%) instead of paying 3% percentage tax, ~₱340,000 VAT on that revenue if prices stay VAT-inclusive; net after VAT and ~20% corporate income tax ~₱1.43M (~₱119,000 a month). Decide whether prices are VAT-inclusive or VAT is added on top once registered.
+
+A free photo-quality check at upload (blur, glare, darkness) with an instant retake prompt, plus automatic on-device cropping and straightening, lowers the share of documents needing re-reads. It runs automatically; users only retake flagged photos.
 
 Fixed: Supabase Pro ~$25/month (~₱1,575, includes 100 GB storage), covered by about 9 filings a month. Biggest uncertainty: how many thinking tokens Pro uses, and what share of documents need it. Both are measured in the model test.
 
@@ -197,6 +199,7 @@ A free public space where taxpayers ask for help and verified bookkeepers and CP
 ## 11. Legal checklist before launch
 
 - Data Privacy Act: privacy notice, separate consents (processing, AI reading, research use, archive), chat retention notice, NPC registration check, processor agreements with AI and cloud providers, breach procedure.
+- Takatax's own taxes: 3% percentage tax while gross sales stay under ₱3M; VAT registration (12%) once over, including VAT on foreign digital services (AI APIs) since 2024. Set up with a CPA.
 - Disclaimer on every result: a computation tool, not tax advice. Never call the product a "tax advisor".
 - Bookkeeper partner terms (accreditation, consent, no password sharing).
 - Community and marketplace terms: anonymous posting, automatic blurring, public vs members-only posts, reviews, boosts labelled as sponsored, chat rules and retention, suspension.
