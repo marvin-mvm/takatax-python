@@ -4,6 +4,7 @@
 |---|---|
 | Version | 1.0 |
 | Date | November 2026 |
+| Model | [`tools/financial_model.py`](../tools/financial_model.py) — run `python3 tools/financial_model.py out.json` to reproduce every figure |
 | Basis | Every parse run maxed out (250 documents per run, 300 per Premium month); worst case 50-50 and best case 80-20 parsing splits; 900 : 100 customer split with 50 storage add-ons per 900 regular users |
 | Related | [PRD.md](PRD.md) · [MVP_SPEC.md](MVP_SPEC.md) · [MARKET_RESEARCH.md](MARKET_RESEARCH.md) · [STRATEGY.md](STRATEGY.md) |
 
