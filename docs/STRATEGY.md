@@ -64,43 +64,65 @@ The upload accepts everything; the engine explains which documents count and why
 
 **Pay before any AI runs.** Every AI call checks on the server that the run is paid (or is the user's one trial). Free features (calculator, upload, file count) cost nothing to abuse.
 
-| Tier | Reading | User sees |
-|---|---|---|
-| **Standard** | Gemini Flash reads every document and scores each field (amount, TIN, date, type). Unsure fields go to a stronger model automatically, at no extra charge. | Flagged fields only |
-| **Premium** (+₱99 per filing, or included in the Premium monthly plan) | Double-checked: two independent models read every document; where they disagree, a stronger model reads it, and anything still unresolved is flagged. | More issues caught |
-| **CPA-reviewed** (optional add-on) | A partner CPA reviews the result. | Human sign-off |
+**One reading quality for everyone.** Every filing and every Premium month gets the same reader:
 
-**User review screen** (all tiers): a scrollable card per doubtful document, with the photo, the fields read, and the unsure field highlighted; "Looks right" or "Fix it". What the user types replaces the AI's reading.
+1. **Gemini Flash** reads every document and scores each tax-relevant field (amount, TIN, date, document type).
+2. Documents with a **low-confidence field** are read again by **Gemini Pro** (thinking set low). This happens behind the scenes and isn't sold as a separate feature.
+3. Anything **still unsure** after Pro goes to the user review screen.
+
+**CPA review** stays as an optional paid add-on (a partner CPA reviews the result).
+
+**User review screen:** a scrollable card per doubtful document, with the photo, the fields read, and the unsure field highlighted; "Looks right" or "Fix it". What the user types replaces the AI's reading.
 
 Model names never appear in the product or pricing; they change too often.
 
-**Document limits:** every filing (Standard or Premium) and every month of Premium monthly includes **300 documents**; each additional document costs **₱2**. Files are counted for free at upload, so the price is shown before payment (e.g. "350 documents: 300 included + 50 × ₱2 = ₱100"). Files are capped at 10 MB each, with a hard maximum per run against abuse, two re-uploads per paid run, and hard spending caps on AI accounts.
+**Document limits:** every filing and every month of Premium includes **300 documents**; each additional document costs **₱2**. Files are counted for free at upload, so the price is shown before payment (e.g. "350 documents: 300 included + 50 × ₱2 = ₱100"). Files are capped at 10 MB each, with a hard maximum per run against abuse, two re-uploads per paid run, and hard spending caps on AI accounts.
 
-**Estimated AI cost at the limit** (to re-check after model testing): Standard ≈ ₱0.10–0.20 per document (₱30–60 for 300). Premium double-check with a top model on every document ≈ ₱0.60–1.20 per document (₱180–360 for 300), which could exceed the ₱298 a Premium filing earns. So Premium's two independent readers are two **cheap** models, and only documents where they disagree go to a top model: ≈ ₱0.15–0.35 per document (₱45–105 for 300). The ₱2 extra-document price covers every tier. Most runs will be far below the limit (an 8% freelancer may have 10–40 documents a quarter).
-
-**Choosing models:** test on 100–200 real, consented documents (faded thermal receipts, handwritten ORs, 2307s). Score exact matches on amounts, TINs, dates and type, and how often a model admits uncertainty when wrong. Pick the cheapest pair (reader + escalation) that clears ~98% on amounts and TINs. Candidates: Gemini Flash, a Groq-hosted vision model, Claude Haiku 5.5; escalation: Claude Sonnet 5.5 or Gemini Pro. Use paid API tiers only (free tiers may use inputs for training).
-
-**Estimated AI cost per 50-photo run:** about ₱5–10 with a cheap reader plus escalation, versus ₱30–60 if everything went to a top model.
+**Choosing settings:** test on 100–200 real, consented documents (faded thermal receipts, handwritten ORs, 2307s). Measure exact matches on amounts, TINs, dates and type; how often Flash admits uncertainty when it's wrong; what share of documents go to Pro; and what share still reach the user. Tune the confidence threshold so Pro handles the hard documents and few reach the user. Use paid API tiers only (free tiers may use inputs for training).
 
 ## 6. Pricing
 
 | Who | Pays for | Price idea |
 |---|---|---|
 | Self-filer | Quarterly filing (1701Q + 2551Q) | ₱199, includes 300 documents |
-| Self-filer | Additional documents (any tier) | ₱2 each beyond 300 |
+| Self-filer | Additional documents | ₱2 each beyond 300 |
 | Self-filer | Annual return (1701A) | ₱499 |
-| Self-filer | Premium (double-checked) / CPA-reviewed | +₱99 / +₱500–1,000 per filing |
+| Self-filer | CPA review (optional) | +₱500–1,000 per filing |
 | Self-filer | Extra storage (storage only, no reading) | ₱250 per 5 GB per month |
-| Self-filer | **Premium monthly (the only monthly plan)** | **₱800/month: 15 GB storage + Premium reading of 300 documents** |
+| Self-filer | **Premium (the only monthly plan)** | **₱800/month: 15 GB storage + 300 documents read** |
 | Bookkeeper / CPA | Filings for clients | Discounted, e.g. ₱149–169 |
 | Bookkeeper / CPA | Boost in search results | e.g. ₱99 per 7 days |
 | Lenders, banks | Ads (section 9) | Per placement |
 
-**Premium** is for businesses that upload and parse every month. It beats buying separately (3 × ₱250 storage + ₱199 filing = ₱949). Every upload that month gets Premium (double-checked) reading.
-- Includes **300 documents a month**; each additional document is ₱2. Without a cap, a shop uploading 2,000 photos would cost ₱1,200–2,400 in AI, more than the plan earns.
+**Premium** is for businesses that upload and parse every month. It beats buying separately (3 × ₱250 storage + ₱199 filing = ₱949). Reading quality is the same as every filing; Premium adds storage and a monthly document allowance.
+- Includes **300 documents a month**; each additional document is ₱2. Without a cap, heavy uploaders could cost more in AI than the plan earns.
 - Paid month by month via GCash/Maya (renew when wanted) rather than auto-debit, so it still feels pay-as-you-go.
 
 Money-back if documents can't be read. Payments via PayMongo or Xendit (GCash, Maya); compare fees.
+
+### Unit economics (November 2026 estimates; re-check after model testing)
+
+Inputs: Gemini 3 Flash $0.50 / $3 per million tokens (input / output); Gemini 3.1 Pro $2 / $12; ~1,120 tokens per photo; ₱63 per $1; GCash fee ~2.5%. Assumed per document: ~800 instruction tokens; ~600 output tokens on Flash and ~1,500 on Pro (thinking is billed as output); 10% of documents go to Pro.
+
+| Cost per document | |
+|---|---|
+| Flash | ~₱0.17 |
+| Pro | ~₱1.38 (~₱0.62 with thinking set low) |
+| **Blended (Flash + Pro on 10%)** | **~₱0.31** |
+
+| Product | Revenue after fee | Cost | Profit | Margin |
+|---|---|---|---|---|
+| ₱199 filing, typical 40 documents | ₱194 | ₱12 | ₱182 | 94% |
+| ₱199 filing, at the 300 limit | ₱194 | ₱93 | ₱101 | 52% |
+| ₱800 Premium, 300 documents + 15 GB | ₱780 | ₱113 | ₱667 | 85% |
+| Extra document (₱2) | ₱1.95 | ₱0.31 | ₱1.64 | 84% |
+| Extra storage, 5 GB (₱250) | ₱244 | ₱7 | ₱237 | 97% |
+| Free trial (COR + 10 documents) | — | ~₱3 | — | customer acquisition |
+| Free 300 MB per user | — | ~₱0.40/month | — | 10,000 full users ≈ ₱4,000/month |
+
+Fixed: Supabase Pro ~$25/month (~₱1,575, includes 100 GB storage), covered by about 9 filings a month. Biggest uncertainty: how many thinking tokens Pro uses, and what share of documents need it. Both are measured in the model test.
+
+**Storage provider:** stay on Supabase Storage. It shares login and access rules with the database (each account sees only its own TIN's files) and has a Singapore region. Alternatives are cheaper per GB (Cloudflare R2 ~$0.015 with free downloads; Backblaze B2 ~$0.006) but save only pesos at this scale (~₱800/month even at 1 TB). Revisit when stored files reach several terabytes: move older archived files to R2 or B2 (both S3-compatible). Check region options for Data Privacy Act cross-border notices.
 
 ## 7. Bookkeeper and CPA platform
 
