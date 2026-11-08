@@ -242,7 +242,7 @@ How the path is shaped:
 
 **Marketing budget per new customer.** A direct customer brings ~₱272 a month (90% regular at ₱199, 10% Premium at ₱800, plus storage add-ons). With marketing at 15% of revenue, from month 13 onward that funds **~₱334 per new customer**. In year 1 the budget is far smaller than the target needs (~₱41 per new customer in month 1, ~₱400 by month 12), so the first year needs upfront marketing money, bookkeeper partners, or organic channels (the free calculator, the community) to reach 1,127.
 
-**What month 36 looks like:** ~1,640 net new customers a month (~1,930 sign-ups with churn), about 64 sign-ups every working day.
+**What month 36 looks like:** ~1,640 net new customers a month (~1,930 sign-ups with churn), about 64 sign-ups a day.
 
 ## Sources
 
