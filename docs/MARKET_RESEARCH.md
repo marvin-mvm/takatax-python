@@ -186,6 +186,64 @@ Same as section 8 (operating costs 35%, partners at 1 client each, every run ful
 
 Moving from 50-50 to 80-20 adds ~₱534,000 (PH 0.1%) to ~₱3.42M (PH 1.5%) of net profit a year. Better photos (the upload quality check) are what move the split.
 
+## 10. 36-month customer plan
+
+Targets: **0.1% of sole proprietors by month 12** (1,127 customers; 202 in NCR) and **1.4% by month 36** (15,779; 2,824 in NCR). Direct customers only; partners are a separate target.
+
+How the path is shaped:
+- **Months 1–12:** a steady ~94 new customers a month while the product and marketing are being proven.
+- **Months 13–36:** the customer base grows **~11.6% a month** (the constant rate that takes 1,127 to 15,779 in 24 months).
+- **Churn:** customers who stop using Takatax must be replaced. At an assumed 2% a month, the "with churn" column is how many you actually need to sign up. Measure real churn and re-plan.
+
+| Month | New customers (net) | New customers (with 2% churn) | Total customers | NCR total |
+|---|---|---|---|---|
+| 1 | 94 | 94 | 94 | 17 |
+| 2 | 94 | 96 | 188 | 34 |
+| 3 | 94 | 98 | 282 | 50 |
+| 4 | 94 | 100 | 376 | 67 |
+| 5 | 94 | 101 | 470 | 84 |
+| 6 | 94 | 103 | 564 | 101 |
+| 7 | 93 | 105 | 657 | 118 |
+| 8 | 94 | 107 | 751 | 134 |
+| 9 | 94 | 109 | 845 | 151 |
+| 10 | 94 | 111 | 939 | 168 |
+| 11 | 94 | 113 | 1,033 | 185 |
+| **12** | **94** | **115** | **1,127** | **202** |
+| 13 | 131 | 154 | 1,258 | 225 |
+| 14 | 146 | 171 | 1,404 | 251 |
+| 15 | 163 | 191 | 1,567 | 280 |
+| 16 | 183 | 214 | 1,750 | 313 |
+| 17 | 203 | 238 | 1,953 | 350 |
+| 18 | 227 | 266 | 2,180 | 390 |
+| 19 | 253 | 297 | 2,433 | 436 |
+| 20 | 283 | 332 | 2,716 | 486 |
+| 21 | 316 | 370 | 3,032 | 543 |
+| 22 | 352 | 413 | 3,384 | 606 |
+| 23 | 394 | 461 | 3,778 | 676 |
+| **24** | **439** | **515** | **4,217** | **755** |
+| 25 | 490 | 575 | 4,707 | 843 |
+| 26 | 547 | 641 | 5,254 | 940 |
+| 27 | 611 | 716 | 5,865 | 1,050 |
+| 28 | 682 | 799 | 6,547 | 1,172 |
+| 29 | 761 | 892 | 7,308 | 1,308 |
+| 30 | 849 | 996 | 8,157 | 1,460 |
+| 31 | 948 | 1,111 | 9,105 | 1,630 |
+| 32 | 1,059 | 1,240 | 10,164 | 1,819 |
+| 33 | 1,181 | 1,385 | 11,345 | 2,031 |
+| 34 | 1,319 | 1,546 | 12,664 | 2,267 |
+| 35 | 1,472 | 1,725 | 14,136 | 2,530 |
+| **36** | **1,643** | **1,926** | **15,779** | **2,824** |
+
+| | Year 1 | Year 2 | Year 3 | 36 months |
+|---|---|---|---|---|
+| Net new customers | 1,127 | 3,090 | 11,562 | 15,779 |
+| Sign-ups needed (2% churn) | 1,252 | 3,622 | 13,552 | 18,426 |
+| Average sign-ups per month | ~104 | ~302 | ~1,129 | ~512 |
+
+**Marketing budget per new customer.** A direct customer brings ~₱272 a month (90% regular at ₱199, 10% Premium at ₱800, plus storage add-ons). With marketing at 15% of revenue, from month 13 onward that funds **~₱334 per new customer**. In year 1 the budget is far smaller than the target needs (~₱41 per new customer in month 1, ~₱400 by month 12), so the first year needs upfront marketing money, bookkeeper partners, or organic channels (the free calculator, the community) to reach 1,127.
+
+**What month 36 looks like:** ~1,640 net new customers a month (~1,930 sign-ups with churn), about 64 sign-ups every working day.
+
 ## Sources
 
 - 2023 List of Establishments, MSME counts: [BSP presentation](https://www.bsp.gov.ph/Inclusive%20Finance/EFLP/EFLP_MSMEs_01a.pdf), [DTI 2024 MSME statistics](https://www.dti.gov.ph/dti-knowledge-hub/dti-statistics/dti-msme-statistics), [DTI 2023 MSME Statistics in Brief](https://dtiwebfiles.s3.ap-southeast-1.amazonaws.com/MSME+Resources/2023+Philippine+MSME+Statistics+in+Brief_as+of+22+November+2024.pdf)
