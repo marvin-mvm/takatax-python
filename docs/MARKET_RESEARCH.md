@@ -186,63 +186,71 @@ Same as section 8 (operating costs 35%, partners at 1 client each, every run ful
 
 Moving from 50-50 to 80-20 adds ~₱534,000 (PH 0.1%) to ~₱3.42M (PH 1.5%) of net profit a year. Better photos (the upload quality check) are what move the split.
 
-## 10. 36-month customer plan
+## 10. 36-month plan
 
 Targets: **0.1% of sole proprietors by month 12** (1,127 customers; 202 in NCR) and **1.4% by month 36** (15,779; 2,824 in NCR). Direct customers only; partners are a separate target.
 
 How the path is shaped:
 - **Months 1–12:** a steady ~94 new customers a month while the product and marketing are being proven.
 - **Months 13–36:** the customer base grows **~11.6% a month** (the constant rate that takes 1,127 to 15,779 in 24 months).
-- **Churn:** customers who stop using Takatax must be replaced. At an assumed 2% a month, the "with churn" column is how many you actually need to sign up. Measure real churn and re-plan.
+- **Churn:** customers who stop using Takatax must be replaced. At an assumed 2% a month, "sign-ups" is how many you actually need. Measure real churn and re-plan.
 
-| Month | New customers (net) | New customers (with 2% churn) | Total customers | NCR total |
-|---|---|---|---|---|
-| 1 | 94 | 94 | 94 | 17 |
-| 2 | 94 | 96 | 188 | 34 |
-| 3 | 94 | 98 | 282 | 50 |
-| 4 | 94 | 100 | 376 | 67 |
-| 5 | 94 | 101 | 470 | 84 |
-| 6 | 94 | 103 | 564 | 101 |
-| 7 | 93 | 105 | 657 | 118 |
-| 8 | 94 | 107 | 751 | 134 |
-| 9 | 94 | 109 | 845 | 151 |
-| 10 | 94 | 111 | 939 | 168 |
-| 11 | 94 | 113 | 1,033 | 185 |
-| **12** | **94** | **115** | **1,127** | **202** |
-| 13 | 131 | 154 | 1,258 | 225 |
-| 14 | 146 | 171 | 1,404 | 251 |
-| 15 | 163 | 191 | 1,567 | 280 |
-| 16 | 183 | 214 | 1,750 | 313 |
-| 17 | 203 | 238 | 1,953 | 350 |
-| 18 | 227 | 266 | 2,180 | 390 |
-| 19 | 253 | 297 | 2,433 | 436 |
-| 20 | 283 | 332 | 2,716 | 486 |
-| 21 | 316 | 370 | 3,032 | 543 |
-| 22 | 352 | 413 | 3,384 | 606 |
-| 23 | 394 | 461 | 3,778 | 676 |
-| **24** | **439** | **515** | **4,217** | **755** |
-| 25 | 490 | 575 | 4,707 | 843 |
-| 26 | 547 | 641 | 5,254 | 940 |
-| 27 | 611 | 716 | 5,865 | 1,050 |
-| 28 | 682 | 799 | 6,547 | 1,172 |
-| 29 | 761 | 892 | 7,308 | 1,308 |
-| 30 | 849 | 996 | 8,157 | 1,460 |
-| 31 | 948 | 1,111 | 9,105 | 1,630 |
-| 32 | 1,059 | 1,240 | 10,164 | 1,819 |
-| 33 | 1,181 | 1,385 | 11,345 | 2,031 |
-| 34 | 1,319 | 1,546 | 12,664 | 2,267 |
-| 35 | 1,472 | 1,725 | 14,136 | 2,530 |
-| **36** | **1,643** | **1,926** | **15,779** | **2,824** |
+Monthly money, per customer: revenue ~₱272 (90% regular running monthly at ₱199, 10% Premium at ₱800, storage add-ons); AI ~₱82 (worst case, 50-50 split); ~2 GB stored. **Expenses** = AI + payment fees (2.5%) + trials (₱3.50 per sign-up) + cloud and storage (scaling as in section 8) + marketing 15% + other operating 5% + staff 10% + equipment 5% + business tax (3% percentage tax in year 1, when revenue stays under ₱3M; VAT net of input VAT from year 2). Corporate income tax is shown per year below.
+
+| Month | New (net) | Sign-ups (2% churn) | Total customers | NCR total | Revenue | Expenses | Profit before income tax |
+|---|---|---|---|---|---|---|---|
+| 1 | 94 | 94 | 94 | 17 | ₱25,530 | ₱22,175 | ₱3,356 |
+| 2 | 94 | 96 | 188 | 34 | ₱51,061 | ₱40,443 | ₱10,618 |
+| 3 | 94 | 98 | 282 | 50 | ₱76,591 | ₱58,711 | ₱17,880 |
+| 4 | 94 | 100 | 376 | 67 | ₱102,122 | ₱76,979 | ₱25,143 |
+| 5 | 94 | 101 | 470 | 84 | ₱127,652 | ₱95,247 | ₱32,405 |
+| 6 | 94 | 103 | 564 | 101 | ₱153,182 | ₱113,515 | ₱39,668 |
+| 7 | 93 | 105 | 657 | 118 | ₱178,441 | ₱131,589 | ₱46,853 |
+| 8 | 94 | 107 | 751 | 134 | ₱203,972 | ₱149,857 | ₱54,115 |
+| 9 | 94 | 109 | 845 | 151 | ₱229,502 | ₱168,125 | ₱61,377 |
+| 10 | 94 | 111 | 939 | 168 | ₱255,032 | ₱186,393 | ₱68,640 |
+| 11 | 94 | 113 | 1,033 | 185 | ₱280,563 | ₱204,661 | ₱75,902 |
+| **12** | **94** | **115** | **1,127** | **202** | **₱306,093** | **₱222,929** | **₱83,165** |
+| 13 | 131 | 154 | 1,258 | 225 | ₱341,673 | ₱253,083 | ₱88,590 |
+| 14 | 146 | 171 | 1,404 | 251 | ₱381,326 | ₱282,230 | ₱99,096 |
+| 15 | 163 | 191 | 1,567 | 280 | ₱425,597 | ₱312,635 | ₱112,962 |
+| 16 | 183 | 214 | 1,750 | 313 | ₱475,300 | ₱348,920 | ₱126,380 |
+| 17 | 203 | 238 | 1,953 | 350 | ₱530,435 | ₱389,170 | ₱141,265 |
+| 18 | 227 | 266 | 2,180 | 390 | ₱592,088 | ₱434,179 | ₱157,909 |
+| 19 | 253 | 297 | 2,433 | 436 | ₱660,803 | ₱484,343 | ₱176,460 |
+| 20 | 283 | 332 | 2,716 | 486 | ₱737,666 | ₱540,456 | ₱197,210 |
+| 21 | 316 | 370 | 3,032 | 543 | ₱823,491 | ₱603,111 | ₱220,380 |
+| 22 | 352 | 413 | 3,384 | 606 | ₱919,094 | ₱672,905 | ₱246,190 |
+| 23 | 394 | 461 | 3,778 | 676 | ₱1,026,105 | ₱751,026 | ₱275,079 |
+| **24** | **439** | **515** | **4,217** | **755** | **₱1,145,337** | **₱838,069** | **₱307,268** |
+| 25 | 490 | 575 | 4,707 | 843 | ₱1,278,421 | ₱935,225 | ₱343,196 |
+| 26 | 547 | 641 | 5,254 | 940 | ₱1,426,986 | ₱1,058,982 | ₱368,005 |
+| 27 | 611 | 716 | 5,865 | 1,050 | ₱1,592,934 | ₱1,179,504 | ₱413,430 |
+| 28 | 682 | 799 | 6,547 | 1,172 | ₱1,778,165 | ₱1,314,105 | ₱464,060 |
+| 29 | 761 | 892 | 7,308 | 1,308 | ₱1,984,853 | ₱1,464,371 | ₱520,482 |
+| 30 | 849 | 996 | 8,157 | 1,460 | ₱2,215,441 | ₱1,632,014 | ₱583,427 |
+| 31 | 948 | 1,111 | 9,105 | 1,630 | ₱2,472,918 | ₱1,819,205 | ₱653,713 |
+| 32 | 1,059 | 1,240 | 10,164 | 1,819 | ₱2,760,542 | ₱2,028,314 | ₱732,228 |
+| 33 | 1,181 | 1,385 | 11,345 | 2,031 | ₱3,081,302 | ₱2,261,513 | ₱819,789 |
+| 34 | 1,319 | 1,546 | 12,664 | 2,267 | ₱3,439,542 | ₱2,521,962 | ₱917,581 |
+| 35 | 1,472 | 1,725 | 14,136 | 2,530 | ₱3,839,338 | ₱2,812,621 | ₱1,026,716 |
+| **36** | **1,643** | **1,926** | **15,779** | **2,824** | **₱4,285,576** | **₱3,137,046** | **₱1,148,530** |
 
 | | Year 1 | Year 2 | Year 3 | 36 months |
 |---|---|---|---|---|
 | Net new customers | 1,127 | 3,090 | 11,562 | 15,779 |
 | Sign-ups needed (2% churn) | 1,252 | 3,622 | 13,552 | 18,426 |
-| Average sign-ups per month | ~104 | ~302 | ~1,129 | ~512 |
+| Revenue | ₱1,989,742 | ₱8,058,915 | ₱30,156,020 | ₱40,204,676 |
+| Expenses | ₱1,470,620 | ₱5,910,127 | ₱22,164,864 | ₱29,545,611 |
+| Profit before income tax | ₱519,121 | ₱2,148,788 | ₱7,991,156 | ₱10,659,065 |
+| Corporate income tax | 20%: –₱103,824 | 20%: –₱429,758 | 25%: –₱1,997,789 | –₱2,531,371 |
+| **Net profit** | **₱415,297** | **₱1,719,030** | **₱5,993,367** | **₱8,127,694** |
 
-**Marketing budget per new customer.** A direct customer brings ~₱272 a month (90% regular at ₱199, 10% Premium at ₱800, plus storage add-ons). With marketing at 15% of revenue, from month 13 onward that funds **~₱334 per new customer**. In year 1 the budget is far smaller than the target needs (~₱41 per new customer in month 1, ~₱400 by month 12), so the first year needs upfront marketing money, bookkeeper partners, or organic channels (the free calculator, the community) to reach 1,127.
-
-**What month 36 looks like:** ~1,640 net new customers a month (~1,930 sign-ups with churn), about 64 sign-ups a day.
+Reading it:
+- **Profitable from month 1** under these percentages, because every cost is a share of revenue or small and fixed. In practice, staff, equipment and marketing in the first months cost more than 10%, 5% and 15% of a few thousand pesos; plan startup capital for that.
+- **Marketing budget per new customer:** with marketing at 15% of revenue, from month 13 onward it funds ~₱334 per new customer. In year 1 it's far less (~₱41 in month 1, ~₱400 by month 12), so the first year needs upfront marketing money, bookkeeper partners, or free channels (the calculator, the community).
+- **At the 80-20 parsing split** (section 9), AI drops from ~₱82 to ~₱59 per customer a month, adding ~₱23 of profit per customer per month (~₱360,000 a month by month 36).
+- **Month 36:** ~1,930 sign-ups (about 64 a day) and ~₱1.15M profit before income tax that month.
 
 ## Sources
 
