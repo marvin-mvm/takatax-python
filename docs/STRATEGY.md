@@ -127,7 +127,7 @@ Inputs: Gemini 3 Flash $0.50 / $3 per million tokens (input / output); Claude Ha
 | Free trial (COR + 10 documents) | — | ~₱3.50 | — | customer acquisition |
 | Free 300 MB per user | — | ~₱0.40/month | — | 10,000 full users ≈ ₱4,000/month |
 
-**12-month example** (900 regular users × 4 full runs, 100 Premium users × 12 full months, 50 users with 5 GB extra storage, worst case): revenue ₱1,826,400; AI ₱355,200; payment fees, storage, hosting and trials ~₱115,000; profit before tax ~₱1,356,000 (74%); after 3% percentage tax and ~20% corporate income tax, ~₱1.04M net (~₱87,000 a month). Excludes salaries, marketing, registration, legal and accounting.
+**12-month example** (900 regular users × 4 full runs, 100 Premium users × 12 full months, 50 users with 5 GB extra storage, worst case): revenue ₱1,826,400; AI ₱403,200 (3,600 runs × ₱80 + 1,200 months × ₱96); payment fees, storage, hosting and trials ~₱113,000; profit before tax ~₱1,310,000 (72%); after 3% percentage tax and ~20% corporate income tax, ~₱1.0M net (~₱83,700 a month). Excludes salaries, marketing, registration, legal and accounting.
 
 A free photo-quality check at upload (blur, glare, darkness) with an instant retake prompt lowers the share of documents needing re-reads.
 
