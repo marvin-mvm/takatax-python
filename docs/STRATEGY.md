@@ -76,7 +76,7 @@ The upload accepts everything; the engine explains which documents count and why
 
 Model names never appear in the product or pricing; they change too often.
 
-**Document limits:** every parse run includes **300 documents of any type** (receipts, invoices, received 2307s, withholding records), whenever the run happens: the limit is per run, not per month or quarter. Each month of Premium includes 300 documents; each additional document costs **₱2**. Files are counted for free at upload, so the price is shown before payment (e.g. "350 documents: 300 included + 50 × ₱2 = ₱100"). Files are capped at 10 MB each, with a hard maximum per run against abuse, two re-uploads per paid run, and hard spending caps on AI accounts.
+**Document limits:** every parse run includes **250 documents of any type** (receipts, invoices, received 2307s, withholding records), whenever the run happens: the limit is per run, not per month or quarter. Each month of Premium includes 250 documents; each additional document costs **₱2**. Files are counted for free at upload, so the price is shown before payment (e.g. "300 documents: 250 included + 50 × ₱2 = ₱100"). Files are capped at 10 MB each, with a hard maximum per run against abuse, two re-uploads per paid run, and hard spending caps on AI accounts.
 
 **Choosing settings:** test on 100–200 real, consented documents (faded thermal receipts, handwritten ORs, 2307s). Measure exact matches on amounts, TINs, dates and type; how often Flash admits uncertainty when it's wrong; what share of documents go to Pro; and what share still reach the user. Tune the confidence threshold so Pro handles the hard documents and few reach the user. Use paid API tiers only (free tiers may use inputs for training).
 
@@ -84,20 +84,20 @@ Model names never appear in the product or pricing; they change too often.
 
 | Who | Pays for | Price idea |
 |---|---|---|
-| Self-filer | Parse run (any time; every form its documents feed) | ₱199, up to 300 documents |
-| Self-filer | Additional documents | ₱2 each beyond 300 |
+| Self-filer | Parse run (any time; every form its documents feed) | ₱199, up to 250 documents |
+| Self-filer | Additional documents | ₱2 each beyond 250 |
 | Self-filer | Annual return and all other forms | Free: computed from already-parsed documents |
 | Self-filer | CPA review (optional) | +₱500–1,000 per review |
 | Self-filer | Extra storage (storage only, no reading) | ₱250 per 5 GB per month |
-| Self-filer | **Premium (the only monthly plan)** | **₱800/month: 15 GB storage + 300 documents read** |
+| Self-filer | **Premium (the only monthly plan)** | **₱800/month: 15 GB storage + 250 documents read** |
 | Bookkeeper / CPA | Filings for clients | Discounted, e.g. ₱149–169 |
 | Bookkeeper / CPA | Boost in search results | e.g. ₱99 per 7 days |
 | Lenders, banks | Ads (section 9) | Per placement |
 
-**No parse, no fee.** Revenue comes only from parse runs, storage and Premium. Each document is parsed once, in the month it's uploaded; every form after that is math on stored data and costs nothing to produce, so it's free: 0619-E (withholding agents, months 1–2 of each quarter, due the 10th), 1601-EQ, 2551Q, 1701Q and the annual return. Users run whenever they like; each run is ₱199 regardless of size. Freelancers typically batch one run per quarter; withholding agents (clinics, shops paying rent or contractors) usually run monthly. Takatax shows the totals; documents a business issues itself (2307s to its suppliers, the QAP) stay the business's own work. 2307s a user receives are uploads and count toward the run's 300. Engine support for 0619-E and 1601-EQ still has to be built.
+**No parse, no fee.** Revenue comes only from parse runs, storage and Premium. Each document is parsed once, in the month it's uploaded; every form after that is math on stored data and costs nothing to produce, so it's free: 0619-E (withholding agents, months 1–2 of each quarter, due the 10th), 1601-EQ, 2551Q, 1701Q and the annual return. Users run whenever they like; each run is ₱199 regardless of size. Freelancers typically batch one run per quarter; withholding agents (clinics, shops paying rent or contractors) usually run monthly. Takatax shows the totals; documents a business issues itself (2307s to its suppliers, the QAP) stay the business's own work. 2307s a user receives are uploads and count toward the run's 250. Engine support for 0619-E and 1601-EQ still has to be built.
 
 **Premium** is for businesses that upload and parse every month. It beats buying separately (3 × ₱250 storage + ₱199 parse run = ₱949). Reading quality is the same as every filing; Premium adds storage and a monthly document allowance.
-- Includes **300 documents a month**; each additional document is ₱2. Without a cap, heavy uploaders could cost more in AI than the plan earns.
+- Includes **250 documents a month**; each additional document is ₱2. Without a cap, heavy uploaders could cost more in AI than the plan earns.
 - Paid month by month via GCash/Maya (renew when wanted) rather than auto-debit, so it still feels pay-as-you-go.
 
 Money-back if documents can't be read. Payments via PayMongo or Xendit (GCash, Maya); compare fees.
@@ -115,14 +115,14 @@ Inputs: Gemini 3 Flash $0.50 / $3 per million tokens (input / output); Gemini 3.
 | Product | Revenue after fee | Cost | Profit | Margin |
 |---|---|---|---|---|
 | ₱199 parse run, typical 40 documents | ₱194 | ₱12 | ₱182 | 94% |
-| ₱199 parse run, at the 300 limit | ₱194 | ₱93 | ₱101 | 52% |
-| ₱800 Premium, 300 documents + 15 GB | ₱780 | ₱113 | ₱667 | 85% |
+| ₱199 parse run, at the 250 limit | ₱194 | ₱78 | ₱116 | 60% |
+| ₱800 Premium, 250 documents + 15 GB | ₱780 | ₱98 | ₱682 | 87% |
 | Extra document (₱2) | ₱1.95 | ₱0.31 | ₱1.64 | 84% |
 | Extra storage, 5 GB (₱250) | ₱244 | ₱7 | ₱237 | 97% |
 | Free trial (COR + 10 documents) | — | ~₱3 | — | customer acquisition |
 | Free 300 MB per user | — | ~₱0.40/month | — | 10,000 full users ≈ ₱4,000/month |
 
-**Sensitivity to bad images:** if 50% of documents need Pro instead of 10%, cost rises to ~₱0.86 per document and a full 300-document run (₱258) loses ~₱64. Counter-measures: a free photo-quality check at upload (blur, glare, darkness) with an instant retake prompt; Pro with thinking set low (~₱0.62 per Pro read). Together (20% escalation, Pro low) a full run costs ~₱88.
+**Sensitivity to bad images:** if 50% of documents need Pro instead of 10%, cost rises to ~₱0.86 per document and a full 250-document run (₱215) loses ~₱21 (break-even is ~225 documents). Counter-measures: Pro with thinking set low (~₱0.62 per Pro read) makes a full run ~₱120, a ~₱74 profit even at 50%; a free photo-quality check at upload (blur, glare, darkness) with an instant retake prompt lowers the share needing Pro. Together (20% escalation, Pro low) a full run costs ~₱74.
 
 Fixed: Supabase Pro ~$25/month (~₱1,575, includes 100 GB storage), covered by about 9 filings a month. Biggest uncertainty: how many thinking tokens Pro uses, and what share of documents need it. Both are measured in the model test.
 
