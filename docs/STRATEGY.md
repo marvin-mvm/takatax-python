@@ -74,7 +74,9 @@ The upload accepts everything; the engine explains which documents count and why
 
 Model names never appear in the product or pricing; they change too often.
 
-**Per-run limits:** max ~150 photos, 10 MB each, two re-uploads per paid run. AI accounts have hard spending caps.
+**Document limits:** every filing (Standard or Premium) and every month of Premium monthly includes **200 documents**; each additional document costs **₱2**. Files are counted for free at upload, so the price is shown before payment (e.g. "250 documents: 200 included + 50 × ₱2 = ₱100"). Files are capped at 10 MB each, with a hard maximum per run against abuse, two re-uploads per paid run, and hard spending caps on AI accounts.
+
+**Estimated AI cost at the limit** (to re-check after model testing): Standard ≈ ₱0.10–0.20 per document (₱20–40 for 200); Premium double-check ≈ ₱0.60–1.20 per document (₱120–240 for 200). The ₱2 extra-document price covers both.
 
 **Choosing models:** test on 100–200 real, consented documents (faded thermal receipts, handwritten ORs, 2307s). Score exact matches on amounts, TINs, dates and type, and how often a model admits uncertainty when wrong. Pick the cheapest pair (reader + escalation) that clears ~98% on amounts and TINs. Candidates: Gemini Flash, a Groq-hosted vision model, Claude Haiku 5.5; escalation: Claude Sonnet 5.5 or Gemini Pro. Use paid API tiers only (free tiers may use inputs for training).
 
@@ -84,17 +86,18 @@ Model names never appear in the product or pricing; they change too often.
 
 | Who | Pays for | Price idea |
 |---|---|---|
-| Self-filer | Quarterly filing (1701Q + 2551Q) | ₱199 |
+| Self-filer | Quarterly filing (1701Q + 2551Q) | ₱199, includes 200 documents |
+| Self-filer | Additional documents (any tier) | ₱2 each beyond 200 |
 | Self-filer | Annual return (1701A) | ₱499 |
 | Self-filer | Premium (double-checked) / CPA-reviewed | +₱99 / +₱500–1,000 per filing |
-| Self-filer | Extra storage | ₱250 per 5 GB, 30 days |
-| Self-filer | **Premium monthly (the only monthly plan)** | **₱800/month: 15 GB storage + Premium (double-checked) reading** |
+| Self-filer | Extra storage (storage only, no reading) | ₱250 per 5 GB per month |
+| Self-filer | **Premium monthly (the only monthly plan)** | **₱800/month: 15 GB storage + Premium reading of 200 documents** |
 | Bookkeeper / CPA | Filings for clients | Discounted, e.g. ₱149–169 |
 | Bookkeeper / CPA | Boost in search results | e.g. ₱99 per 7 days |
 | Lenders, banks | Ads (section 9) | Per placement |
 
 **Premium** is for businesses that upload and parse every month. It beats buying separately (3 × ₱250 storage + ₱199 filing = ₱949). Every upload that month gets Premium (double-checked) reading.
-- *Assumption to confirm: includes up to 500 photos a month*; beyond that, the normal pay-as-you-go rate applies. Without a cap, a shop uploading 2,000 photos would cost ₱1,200–2,400 in AI, more than the plan earns.
+- Includes **200 documents a month**; each additional document is ₱2. Without a cap, a shop uploading 2,000 photos would cost ₱1,200–2,400 in AI, more than the plan earns.
 - Paid month by month via GCash/Maya (renew when wanted) rather than auto-debit, so it still feels pay-as-you-go.
 
 Money-back if documents can't be read. Payments via PayMongo or Xendit (GCash, Maya); compare fees.
