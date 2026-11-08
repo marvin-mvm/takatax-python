@@ -120,7 +120,7 @@ Reading it:
 
 ## 8. Full profit and loss: cloud scaling and operating costs
 
-Adds to sections 5 and 7 (partners at 1 client each): cloud and storage costs that grow with the customer base, and operating costs as a share of revenue: **marketing 20%, other operating 10%** (electricity, travel, subscriptions such as CRM, phone dialer, email), **staff 15%, equipment 5%**. Still the worst case for AI (every run full, half of documents unsure).
+Adds to sections 5 and 7 (partners at 1 client each): cloud and storage costs that grow with the customer base, and operating costs as a share of revenue: **marketing 15%, other operating 5%** (electricity, travel, subscriptions such as CRM, phone dialer, email), **staff 10%, equipment 5%** (35% in total). Still the worst case for AI (every run full, half of documents unsure).
 
 **Cloud and storage on Takatax's side (monthly):**
 - Under 5,000 accounts: Supabase Pro with small compute (~$40) + Netlify Pro ($19) + storage at $0.021/GB + downloads above the 250 GB included at $0.09/GB.
@@ -136,15 +136,15 @@ Adds to sections 5 and 7 (partners at 1 client each): cloud and storage costs th
 | Payment fees + trials | ₱167,678 | ₱29,996 | ₱1,508,599 | ₱270,073 |
 | Cloud + storage | ₱88,639 (~$117/mo) | ₱50,812 (~$67/mo) | ₱569,630 (~$753/mo) | ₱110,421 (~$146/mo) |
 | **Gross profit** | **₱3,645,723 (56%)** | **₱616,512 (53%)** | **₱37,800,783 (65%)** | **₱6,759,158 (65%)** |
-| Marketing (20%) | ₱1,309,867 | ₱234,312 | ₱11,595,425 | ₱2,075,854 |
-| Other operating (10%) | ₱654,934 | ₱117,156 | ₱5,797,712 | ₱1,037,927 |
-| Staff (15%) | ₱982,400 | ₱175,734 | ₱8,696,569 | ₱1,556,890 |
+| Marketing (15%) | ₱982,400 | ₱175,734 | ₱8,696,569 | ₱1,556,890 |
+| Other operating (5%) | ₱327,467 | ₱58,578 | ₱2,898,856 | ₱518,963 |
+| Staff (10%) | ₱654,934 | ₱117,156 | ₱5,797,712 | ₱1,037,927 |
 | Equipment (5%) | ₱327,467 | ₱58,578 | ₱2,898,856 | ₱518,963 |
-| **Profit before tax** | **₱371,055 (6%)** | **₱30,732 (3%)** | **₱8,812,221 (15%)** | **₱1,569,524 (15%)** |
-| Business tax | VAT –₱145,436 | 3% PT –₱35,147 | VAT –₱1,882,282 | VAT –₱336,108 |
-| Corporate income tax | 20%: –₱45,124 | ₱0 | 25%: –₱1,732,485 | 20%: –₱246,683 |
-| **Net profit** | **≈ ₱180,500 (2.8%)** | **≈ –₱4,400 (break-even)** | **≈ ₱5.20M (9.0%)** | **≈ ₱987,000 (9.5%)** |
-| Net per month | ≈ ₱15,000 | ≈ ₱0 | ≈ ₱433,100 | ≈ ₱82,200 |
+| **Profit before tax** | **₱1,353,455 (21%)** | **₱206,466 (18%)** | **₱17,508,790 (30%)** | **₱3,126,415 (30%)** |
+| Business tax | VAT –₱215,607 | 3% PT –₱35,147 | VAT –₱2,503,465 | VAT –₱447,314 |
+| Corporate income tax | 20%: –₱227,570 | 20%: –₱34,264 | 25%: –₱3,751,331 | 20%: –₱535,820 |
+| **Net profit** | **≈ ₱910,000 (13.9%)** | **≈ ₱137,000 (11.7%)** | **≈ ₱11.25M (19.4%)** | **≈ ₱2.14M (20.6%)** |
+| Net per month | ≈ ₱75,900 | ≈ ₱11,400 | ≈ ₱937,800 | ≈ ₱178,600 |
 
 VAT here is output VAT (12/112 of VAT-inclusive prices) minus input VAT on VAT-able purchases (AI and cloud services, payment fees, marketing, other operating costs, equipment); staff costs carry no VAT. Equipment is treated as a yearly expense rather than depreciated. Confirm both with a CPA.
 
@@ -152,14 +152,14 @@ VAT here is output VAT (12/112 of VAT-inclusive prices) minus input VAT on VAT-a
 
 | | PH 0.1% | NCR 0.1% | PH 1.5% | NCR 1.5% |
 |---|---|---|---|---|
-| Net profit | ≈ ₱1.13M | ≈ ₱186,000 | ≈ ₱11.26M | ≈ ₱2.14M |
-| Net per month | ≈ ₱93,800 | ≈ ₱15,500 | ≈ ₱938,100 | ≈ ₱178,600 |
+| Net profit | ≈ ₱1.86M | ≈ ₱327,000 | ≈ ₱17.31M | ≈ ₱3.30M |
+| Net per month | ≈ ₱154,600 | ≈ ₱27,200 | ≈ ₱1.44M | ≈ ₱275,000 |
 
 Reading it:
-- **Operating costs take 50% of revenue**, so the business only makes real money at scale. At 0.1% it roughly breaks even in the worst case.
-- **AI cost is the swing factor.** In the worst case it's ~31–40% of revenue; halving it more than doubles net profit at every size. The photo-quality check and the 250/300-document caps are what keep it down.
+- **Operating costs take 35% of revenue.** The business is profitable at every size, including the worst case at 0.1%.
+- **AI cost is the swing factor.** In the worst case it's ~31–40% of revenue; halving it raises net profit by roughly half to double. The photo-quality check and the 250/300-document caps are what keep it down.
 - **Cloud and storage stay small**: about 1% of revenue nationally, even at ~35 TB of stored files (4% in the small NCR-only case, where the fixed hosting cost weighs more).
-- **Marketing at 20% of revenue** is the largest single cost. It's what buys the growth from 0.1% to 1.5%; once growth slows, it can come down.
+- **Marketing at 15% of revenue** is still the largest operating cost and the main lever for growing from 0.1% toward 1.5%.
 
 ## Sources
 
