@@ -67,8 +67,11 @@ The upload accepts everything; the engine explains which documents count and why
 **One reading quality for everyone.** Every filing and every Premium month gets the same reader:
 
 1. **Gemini Flash** reads every document and scores each tax-relevant field (amount, TIN, date, document type).
-2. Documents with a **low-confidence field** are read again by **Gemini Pro** (thinking set low). This happens behind the scenes and isn't sold as a separate feature.
-3. Anything **still unsure** after Pro goes to the user review screen.
+2. Documents with a **low-confidence field** are re-read by **Claude Haiku**. If both agree on every tax-relevant field, the reading is accepted (two models from different companies agreeing is strong evidence).
+3. If they **disagree**, **Gemini Pro** (thinking set low) reads the document.
+4. Anything **still unsure** after Pro goes to the user review screen.
+
+This happens behind the scenes and isn't sold as a separate feature. Two safeguards catch confident-but-wrong reads, which no recheck sees: **arithmetic checks on every document** (VAT = 12/112 of the total, line items add up, 2307 withholding at a standard rate, date inside the period, TIN format), where any failure sends the document to step 2 regardless of confidence; and **random spot checks** of 2–5% of accepted documents to measure the quiet-error rate. Target: under 5% of documents reaching the user.
 
 **CPA review** stays as an optional paid add-on (a partner CPA reviews the result).
 
@@ -76,9 +79,9 @@ The upload accepts everything; the engine explains which documents count and why
 
 Model names never appear in the product or pricing; they change too often.
 
-**Document limits:** every parse run includes **250 documents of any type** (receipts, invoices, received 2307s, withholding records), whenever the run happens: the limit is per run, not per month or quarter. Each month of Premium includes 250 documents; each additional document costs **₱2**. Files are counted for free at upload, so the price is shown before payment (e.g. "300 documents: 250 included + 50 × ₱2 = ₱100"). Files are capped at 10 MB each, with a hard maximum per run against abuse, two re-uploads per paid run, and hard spending caps on AI accounts.
+**Document limits:** every parse run includes **250 documents of any type** (receipts, invoices, received 2307s, withholding records), whenever the run happens: the limit is per run, not per month or quarter. Each month of Premium includes **300 documents**; each additional document costs **₱2**. Files are counted for free at upload, so the price is shown before payment (e.g. "300 documents: 250 included + 50 × ₱2 = ₱100"). Files are capped at 10 MB each, with a hard maximum per run against abuse, two re-uploads per paid run, and hard spending caps on AI accounts.
 
-**Choosing settings:** test on 100–200 real, consented documents (faded thermal receipts, handwritten ORs, 2307s). Measure exact matches on amounts, TINs, dates and type; how often Flash admits uncertainty when it's wrong; what share of documents go to Pro; and what share still reach the user. Tune the confidence threshold so Pro handles the hard documents and few reach the user. Use paid API tiers only (free tiers may use inputs for training).
+**Choosing settings:** test on 100–200 real, consented documents (faded thermal receipts, handwritten ORs, 2307s). Measure exact matches on amounts, TINs, dates and type; how often Flash admits uncertainty when it's wrong; how often Flash and Haiku agree on a wrong reading; what share of documents reach Haiku and Pro; and what share still reach the user. Tune the confidence threshold to keep user review under 5%. If Flash + Haiku alone meet that, drop the Pro step. Use paid API tiers only (free tiers may use inputs for training).
 
 ## 6. Pricing
 
@@ -89,7 +92,7 @@ Model names never appear in the product or pricing; they change too often.
 | Self-filer | Annual return and all other forms | Free: computed from already-parsed documents |
 | Self-filer | CPA review (optional) | +₱500–1,000 per review |
 | Self-filer | Extra storage (storage only, no reading) | ₱250 per 5 GB per month |
-| Self-filer | **Premium (the only monthly plan)** | **₱800/month: 15 GB storage + 250 documents read** |
+| Self-filer | **Premium (the only monthly plan)** | **₱800/month: 15 GB storage + 300 documents read** |
 | Bookkeeper / CPA | Filings for clients | Discounted, e.g. ₱149–169 |
 | Bookkeeper / CPA | Boost in search results | e.g. ₱99 per 7 days |
 | Lenders, banks | Ads (section 9) | Per placement |
@@ -97,32 +100,36 @@ Model names never appear in the product or pricing; they change too often.
 **No parse, no fee.** Revenue comes only from parse runs, storage and Premium. Each document is parsed once, in the month it's uploaded; every form after that is math on stored data and costs nothing to produce, so it's free: 0619-E (withholding agents, months 1–2 of each quarter, due the 10th), 1601-EQ, 2551Q, 1701Q and the annual return. Users run whenever they like; each run is ₱199 regardless of size. Freelancers typically batch one run per quarter; withholding agents (clinics, shops paying rent or contractors) usually run monthly. Takatax shows the totals; documents a business issues itself (2307s to its suppliers, the QAP) stay the business's own work. 2307s a user receives are uploads and count toward the run's 250. Engine support for 0619-E and 1601-EQ still has to be built.
 
 **Premium** is for businesses that upload and parse every month. It beats buying separately (3 × ₱250 storage + ₱199 parse run = ₱949). Reading quality is the same as every filing; Premium adds storage and a monthly document allowance.
-- Includes **250 documents a month**; each additional document is ₱2. Without a cap, heavy uploaders could cost more in AI than the plan earns.
+- Includes **300 documents a month**; each additional document is ₱2. Without a cap, heavy uploaders could cost more in AI than the plan earns.
 - Paid month by month via GCash/Maya (renew when wanted) rather than auto-debit, so it still feels pay-as-you-go.
 
 Money-back if documents can't be read. Payments via PayMongo or Xendit (GCash, Maya); compare fees.
 
 ### Unit economics (November 2026 estimates; re-check after model testing)
 
-Inputs: Gemini 3 Flash $0.50 / $3 per million tokens (input / output); Gemini 3.1 Pro $2 / $12; ~1,120 tokens per photo; ₱63 per $1; GCash fee ~2.5%. Assumed per document: ~800 instruction tokens; ~600 output tokens on Flash and ~1,500 on Pro (thinking is billed as output); 10% of documents go to Pro.
+Inputs: Gemini 3 Flash $0.50 / $3 per million tokens (input / output); Claude Haiku 5.5 $0.10 / $0.50; Gemini 3.1 Pro $2 / $12; ~1,120 tokens per photo on Gemini; ₱63 per $1; GCash fee ~2.5%. Assumed per document: ~800 instruction tokens; ~600 output tokens on Flash and Haiku; ~1,000 on Pro with thinking set low (thinking is billed as output).
 
 | Cost per document | |
 |---|---|
 | Flash | ~₱0.17 |
-| Pro | ~₱1.38 (~₱0.62 with thinking set low) |
-| **Blended (Flash + Pro on 10%)** | **~₱0.31** |
+| Haiku | ~₱0.05 |
+| Pro, thinking low | ~₱0.62 |
+| **Blended, typical** (10% re-read by Haiku, 4% reach Pro) | **~₱0.20** |
+| **Blended, worst case** (50% re-read by Haiku, 20% reach Pro) | **~₱0.32** |
 
-| Product | Revenue after fee | Cost | Profit | Margin |
+| Product (worst case unless stated) | Revenue after fee | Cost | Profit | Margin |
 |---|---|---|---|---|
-| ₱199 parse run, typical 40 documents | ₱194 | ₱12 | ₱182 | 94% |
-| ₱199 parse run, at the 250 limit | ₱194 | ₱78 | ₱116 | 60% |
-| ₱800 Premium, 250 documents + 15 GB | ₱780 | ₱98 | ₱682 | 87% |
-| Extra document (₱2) | ₱1.95 | ₱0.31 | ₱1.64 | 84% |
+| ₱199 parse run, typical 40 documents (typical case) | ₱194 | ₱8 | ₱186 | 96% |
+| ₱199 parse run, at the 250 limit | ₱194 | ₱80 | ₱114 | 59% |
+| ₱800 Premium, 300 documents + 15 GB | ₱780 | ₱116 | ₱664 | 85% |
+| Extra document (₱2) | ₱1.95 | ₱0.32 | ₱1.63 | 84% |
 | Extra storage, 5 GB (₱250) | ₱244 | ₱7 | ₱237 | 97% |
-| Free trial (COR + 10 documents) | — | ~₱3 | — | customer acquisition |
+| Free trial (COR + 10 documents) | — | ~₱3.50 | — | customer acquisition |
 | Free 300 MB per user | — | ~₱0.40/month | — | 10,000 full users ≈ ₱4,000/month |
 
-**Sensitivity to bad images:** if 50% of documents need Pro instead of 10%, cost rises to ~₱0.86 per document and a full 250-document run (₱215) loses ~₱21 (break-even is ~225 documents). Counter-measures: Pro with thinking set low (~₱0.62 per Pro read) makes a full run ~₱120, a ~₱74 profit even at 50%; a free photo-quality check at upload (blur, glare, darkness) with an instant retake prompt lowers the share needing Pro. Together (20% escalation, Pro low) a full run costs ~₱74.
+**12-month example** (900 regular users × 4 full runs, 100 Premium users × 12 full months, 50 users with 5 GB extra storage, worst case): revenue ₱1,826,400; AI ₱355,200; payment fees, storage, hosting and trials ~₱115,000; profit before tax ~₱1,356,000 (74%); after 3% percentage tax and ~20% corporate income tax, ~₱1.04M net (~₱87,000 a month). Excludes salaries, marketing, registration, legal and accounting.
+
+A free photo-quality check at upload (blur, glare, darkness) with an instant retake prompt lowers the share of documents needing re-reads.
 
 Fixed: Supabase Pro ~$25/month (~₱1,575, includes 100 GB storage), covered by about 9 filings a month. Biggest uncertainty: how many thinking tokens Pro uses, and what share of documents need it. Both are measured in the model test.
 
