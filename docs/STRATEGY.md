@@ -67,7 +67,7 @@ The upload accepts everything; the engine explains which documents count and why
 | Tier | Reading | User sees |
 |---|---|---|
 | **Standard** | Gemini Flash reads every document and scores each field (amount, TIN, date, type). Unsure fields go to a stronger model automatically, at no extra charge. | Flagged fields only |
-| **Double-checked** (+₱99) | Two independent models read every document; disagreements are flagged. | More issues caught |
+| **Premium** (+₱99 per filing, or included in the Premium monthly plan) | Double-checked: two independent models read every document; disagreements are flagged. | More issues caught |
 | **CPA-reviewed** (optional add-on) | A partner CPA reviews the result. | Human sign-off |
 
 **User review screen** (all tiers): a scrollable card per doubtful document, with the photo, the fields read, and the unsure field highlighted; "Looks right" or "Fix it". What the user types replaces the AI's reading.
@@ -86,16 +86,15 @@ Model names never appear in the product or pricing; they change too often.
 |---|---|---|
 | Self-filer | Quarterly filing (1701Q + 2551Q) | ₱199 |
 | Self-filer | Annual return (1701A) | ₱499 |
-| Self-filer | Double-checked / CPA-reviewed | +₱99 / +₱500–1,000 |
+| Self-filer | Premium (double-checked) / CPA-reviewed | +₱99 / +₱500–1,000 per filing |
 | Self-filer | Extra storage | ₱250 per 5 GB, 30 days |
-| Self-filer | **Premium (the only monthly plan)** | **₱800/month: 15 GB storage + Premium parser** |
+| Self-filer | **Premium monthly (the only monthly plan)** | **₱800/month: 15 GB storage + Premium (double-checked) reading** |
 | Bookkeeper / CPA | Filings for clients | Discounted, e.g. ₱149–169 |
 | Bookkeeper / CPA | Boost in search results | e.g. ₱99 per 7 days |
 | Lenders, banks | Ads (section 9) | Per placement |
 
-**Premium** is for businesses that upload and parse every month. It beats buying separately (3 × ₱250 storage + ₱199 filing = ₱949). Assumptions to confirm:
-- *Premium parser = double-checked reading* for every upload that month.
-- *Includes up to 500 photos a month*; beyond that, the normal pay-as-you-go rate applies. Without a cap, a shop uploading 2,000 photos would cost ₱1,200–2,400 in AI, more than the plan earns.
+**Premium** is for businesses that upload and parse every month. It beats buying separately (3 × ₱250 storage + ₱199 filing = ₱949). Every upload that month gets Premium (double-checked) reading.
+- *Assumption to confirm: includes up to 500 photos a month*; beyond that, the normal pay-as-you-go rate applies. Without a cap, a shop uploading 2,000 photos would cost ₱1,200–2,400 in AI, more than the plan earns.
 - Paid month by month via GCash/Maya (renew when wanted) rather than auto-debit, so it still feels pay-as-you-go.
 
 Money-back if documents can't be read. Payments via PayMongo or Xendit (GCash, Maya); compare fees.
