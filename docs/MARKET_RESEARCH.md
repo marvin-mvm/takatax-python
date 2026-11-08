@@ -21,7 +21,7 @@ The target is **sole proprietors**, measured by **operating micro enterprises** 
 | | Philippines | NCR (est.) | Basis |
 |---|---|---|---|
 | BIR-accredited tax agents (used as the bookkeeper count) | 5,358 | ~959 | RNAB list, Feb 2022; no count of non-accredited bookkeepers exists |
-| CPAs | ~200,000 | ~35,800 | ~191,977 in 2019; ~200,000 cited for 2023 |
+| CPAs | ~200,000 | ~35,800 | ~191,977 in 2019; ~200,000 cited for 2023. Partner count is fixed at half the bookkeeper partners (section 3), not a share of this total |
 
 NCR = national × 17.9% (no regional figures published).
 
@@ -34,8 +34,9 @@ NCR = national × 17.9% (no regional figures published).
 - Premium: ₱800/month (300 documents a month). Storage: ₱250/month.
 
 **Partners**
-- Onboard **20% of bookkeepers** (accredited tax agents) and **10% of CPAs**.
-- Each partner runs **one client**, 12 times a year, at the partner price of **₱149 per run**. (Added assumption: partners bring revenue only through their clients. Sensitivity at 3 clients below.)
+- Onboard **20% of bookkeepers** (accredited tax agents).
+- **CPA partners fixed at half the bookkeeper partners** (most CPAs don't serve small businesses, so a share of all ~200,000 CPAs overstates them).
+- Each partner runs **one client**, 12 times a year, at the partner price of **₱149 per run**. (Partners bring revenue only through their clients. Sensitivity at 3 clients below.)
 
 **Costs (worst case)**
 - Every run is full; half of documents are unsure (Flash → Haiku → Pro: ₱80 per 250-document run, ₱96 per 300).
@@ -59,34 +60,33 @@ NCR = national × 17.9% (no regional figures published).
 | Regular (90%) | 1,014 | 182 |
 | Premium (10%) | 113 | 20 |
 | Regular users with storage add-on | 56 | 10 |
-| **Partners** | **21,072** | **3,772** |
-| Bookkeepers (20%) | 1,072 | 192 |
-| CPAs (10%) | 20,000 | 3,580 |
-| Partner clients (1 each) | 21,072 | 3,772 |
+| **Partners** | **1,608** | **288** |
+| Bookkeepers (20% of accredited tax agents) | 1,072 | 192 |
+| CPAs (half the bookkeeper figure) | 536 | 96 |
+| Partner clients (1 each) | 1,608 | 288 |
 
 ## 5. 12-month projection
 
 | | PH: direct only | PH: direct + partners | NCR: direct only | NCR: direct + partners |
 |---|---|---|---|---|
-| Revenue | ₱3,674,232 | ₱41,350,968 | ₱656,616 | ₱7,400,952 |
-| Costs | ₱1,268,901 | ₱22,540,301 | ₱254,606 | ₱4,062,300 |
-| **Profit before tax** | **₱2,405,331 (65%)** | **₱18,810,667 (45%)** | **₱402,010 (61%)** | **₱3,338,652 (45%)** |
-| Business tax | VAT –₱383,826 | VAT –₱4,319,699 | 3% PT –₱19,698 | VAT –₱773,135 |
-| Corporate income tax | 20%: –₱404,301 | 25%: –₱3,622,742 | 20%: –₱76,462 | 20%: –₱513,103 |
-| **Net profit** | **≈ ₱1.62M** | **≈ ₱10.87M** | **≈ ₱306,000** | **≈ ₱2.05M** |
-| Net per month | ≈ ₱134,800 | ≈ ₱905,700 | ≈ ₱25,500 | ≈ ₱171,000 |
+| Revenue | ₱3,674,232 | ₱6,549,336 | ₱656,616 | ₱1,171,560 |
+| Costs | ₱1,268,901 | ₱2,892,117 | ₱254,606 | ₱545,331 |
+| **Profit before tax** | **₱2,405,331 (65%)** | **₱3,657,219 (56%)** | **₱402,010 (61%)** | **₱626,229 (53%)** |
+| Business tax | VAT –₱383,826 | VAT –₱684,172 | 3% PT –₱19,698 | 3% PT –₱35,147 |
+| Corporate income tax (20%) | –₱404,301 | –₱594,609 | –₱76,462 | –₱118,216 |
+| **Net profit** | **≈ ₱1.62M** | **≈ ₱2.38M** | **≈ ₱306,000** | **≈ ₱473,000** |
+| Net per month | ≈ ₱134,800 | ≈ ₱198,200 | ≈ ₱25,500 | ≈ ₱39,400 |
 
-Corporate income tax is 20% for small corporations (taxable income up to ₱5M, assets up to ₱100M), 25% above. Each NCR column carries the full fixed hosting cost so it can stand alone. Excludes salaries, support staff, marketing, registration, legal and accounting, and the larger hosting plan the partner scenario would need.
+Corporate income tax is 20% for small corporations (taxable income up to ₱5M, assets up to ₱100M). Each NCR column carries the full fixed hosting cost so it can stand alone. Excludes salaries, support staff, marketing, registration, legal and accounting.
 
-**If each partner runs 3 clients:** Philippines ≈ ₱116.7M revenue, ≈ ₱29.6M net; NCR ≈ ₱20.9M revenue, ≈ ₱5.27M net.
+**If each partner runs 3 clients:** Philippines ≈ ₱12.3M revenue, ≈ ₱3.90M net (≈ ₱325,000 a month); NCR ≈ ₱2.20M revenue, ≈ ₱807,000 net (≈ ₱67,200 a month).
 
 ## 6. Reading these numbers
 
-1. **The partner channel is ~90% of revenue** in the partner scenarios. It turns on the CPA assumption: 10% of ~200,000 CPAs is 20,000 partners. Most CPAs work in companies, government or abroad, not serving small businesses, so 10% of *all* CPAs is very optimistic. The 20% of accredited tax agents (1,072) is the more grounded figure.
-2. **Partner clients outnumber direct customers ~19 to 1.** 21,072 partner clients is ~1.9% of all micro enterprises, against 0.1% for direct customers. Plan the business on the direct-only column and treat partners as upside until real partner numbers come in.
-3. **Margin drops with partners (65% → 45%)** because partner runs are discounted (₱149) while AI cost per run is the same.
-4. **Crossing ₱3M brings VAT**, and crossing ₱5M taxable income moves corporate tax from 20% to 25%.
-5. **Freelancers are not included.** If even a small share are BIR-registered and adopt Takatax, it's added revenue.
+1. **Partners add ~44% of revenue at one client each**, and ~70% at three. Each partner client is worth ~₱779 a year in profit, so clients per partner is the number to track.
+2. **Margin drops with partners (65% → 56%)** because partner runs are discounted (₱149) while AI cost per run is the same.
+3. **NCR stays under ₱3M**, so it pays 3% percentage tax; the national totals cross ₱3M and pay VAT.
+4. **Freelancers are not included.** If even a small share are BIR-registered and adopt Takatax, it's added revenue.
 
 ## Sources
 
