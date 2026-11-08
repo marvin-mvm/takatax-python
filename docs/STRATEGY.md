@@ -6,7 +6,7 @@
 
 A pay-as-you-go tax platform for Filipino self-filers, freelancers and small businesses, and a free working platform for the bookkeepers and CPAs who serve them.
 
-- **For taxpayers:** upload your COR, invoices, receipts and Form 2307s; get your 1701Q / 2551Q figures line by line, the SAWT schedule, and a tracker of your tax year.
+- **For taxpayers:** upload your COR, invoices, receipts and Form 2307s; get every return's figures line by line (monthly 0619-E for withholding agents, quarterly 1601-EQ / 2551Q / 1701Q, and the annual return), the SAWT schedule, and a tracker of your tax year.
 - **For bookkeepers and CPAs:** a free platform to manage clients, meet new ones and get discounted filings.
 - **What Takatax never does:** file returns, touch the BIR's software, or hold money between taxpayers and bookkeepers. Users (or their accredited bookkeepers) file themselves.
 
@@ -50,7 +50,7 @@ The upload accepts everything; the engine explains which documents count and why
 - A COR image *can* be edited and can't be checked against the BIR, but forging one for a ₱199 benefit isn't worth it (and is a crime).
 - Emergency brake: a daily cap on trials across all users, plus spending limits and alerts on AI accounts.
 
-**Tracker (free, always):** profile from the COR, deadline calendar and reminders, what was filed and paid this year, running income against the ₱3M limit. It's the reason to come back: Q2 only needs new documents because Q1 is stored, and the April annual return is built from the year's data.
+**Tracker (free, always):** profile from the COR, deadline calendar and reminders, what was filed and paid this year, running income against the ₱3M limit. It's the reason to come back: Q2 only needs new documents because Q1 is stored, and the annual return is computed free from the year's stored data.
 
 **Privacy duties from storing data across quarters:** clear consent, a stated retention period, real account deletion, and database rules so each account only ever sees its own TIN. Extracted figures are kept even after the user deletes the photos.
 
@@ -76,7 +76,7 @@ The upload accepts everything; the engine explains which documents count and why
 
 Model names never appear in the product or pricing; they change too often.
 
-**Document limits:** every filing and every month of Premium includes **300 documents**; each additional document costs **₱2**. Files are counted for free at upload, so the price is shown before payment (e.g. "350 documents: 300 included + 50 × ₱2 = ₱100"). Files are capped at 10 MB each, with a hard maximum per run against abuse, two re-uploads per paid run, and hard spending caps on AI accounts.
+**Document limits:** every parse run and every month of Premium includes **300 documents**; each additional document costs **₱2**. Files are counted for free at upload, so the price is shown before payment (e.g. "350 documents: 300 included + 50 × ₱2 = ₱100"). Files are capped at 10 MB each, with a hard maximum per run against abuse, two re-uploads per paid run, and hard spending caps on AI accounts.
 
 **Choosing settings:** test on 100–200 real, consented documents (faded thermal receipts, handwritten ORs, 2307s). Measure exact matches on amounts, TINs, dates and type; how often Flash admits uncertainty when it's wrong; what share of documents go to Pro; and what share still reach the user. Tune the confidence threshold so Pro handles the hard documents and few reach the user. Use paid API tiers only (free tiers may use inputs for training).
 
@@ -84,17 +84,19 @@ Model names never appear in the product or pricing; they change too often.
 
 | Who | Pays for | Price idea |
 |---|---|---|
-| Self-filer | Quarterly filing (1701Q + 2551Q) | ₱199, includes 300 documents |
+| Self-filer | Parse run (any time; every form its documents feed) | ₱199, up to 300 documents |
 | Self-filer | Additional documents | ₱2 each beyond 300 |
-| Self-filer | Annual return (1701A) | ₱499 |
-| Self-filer | CPA review (optional) | +₱500–1,000 per filing |
+| Self-filer | Annual return and all other forms | Free: computed from already-parsed documents |
+| Self-filer | CPA review (optional) | +₱500–1,000 per review |
 | Self-filer | Extra storage (storage only, no reading) | ₱250 per 5 GB per month |
 | Self-filer | **Premium (the only monthly plan)** | **₱800/month: 15 GB storage + 300 documents read** |
 | Bookkeeper / CPA | Filings for clients | Discounted, e.g. ₱149–169 |
 | Bookkeeper / CPA | Boost in search results | e.g. ₱99 per 7 days |
 | Lenders, banks | Ads (section 9) | Per placement |
 
-**Premium** is for businesses that upload and parse every month. It beats buying separately (3 × ₱250 storage + ₱199 filing = ₱949). Reading quality is the same as every filing; Premium adds storage and a monthly document allowance.
+**No parse, no fee.** Revenue comes only from parse runs, storage and Premium. Each document is parsed once, in the month it's uploaded; every form after that is math on stored data and costs nothing to produce, so it's free: 0619-E (withholding agents, months 1–2 of each quarter, due the 10th), 1601-EQ, 2551Q, 1701Q and the annual return. Freelancers typically batch one run per quarter; withholding agents (clinics, shops paying rent or contractors) upload monthly. Engine support for 0619-E and 1601-EQ still has to be built.
+
+**Premium** is for businesses that upload and parse every month. It beats buying separately (3 × ₱250 storage + ₱199 parse run = ₱949). Reading quality is the same as every filing; Premium adds storage and a monthly document allowance.
 - Includes **300 documents a month**; each additional document is ₱2. Without a cap, heavy uploaders could cost more in AI than the plan earns.
 - Paid month by month via GCash/Maya (renew when wanted) rather than auto-debit, so it still feels pay-as-you-go.
 
@@ -112,13 +114,15 @@ Inputs: Gemini 3 Flash $0.50 / $3 per million tokens (input / output); Gemini 3.
 
 | Product | Revenue after fee | Cost | Profit | Margin |
 |---|---|---|---|---|
-| ₱199 filing, typical 40 documents | ₱194 | ₱12 | ₱182 | 94% |
-| ₱199 filing, at the 300 limit | ₱194 | ₱93 | ₱101 | 52% |
+| ₱199 parse run, typical 40 documents | ₱194 | ₱12 | ₱182 | 94% |
+| ₱199 parse run, at the 300 limit | ₱194 | ₱93 | ₱101 | 52% |
 | ₱800 Premium, 300 documents + 15 GB | ₱780 | ₱113 | ₱667 | 85% |
 | Extra document (₱2) | ₱1.95 | ₱0.31 | ₱1.64 | 84% |
 | Extra storage, 5 GB (₱250) | ₱244 | ₱7 | ₱237 | 97% |
 | Free trial (COR + 10 documents) | — | ~₱3 | — | customer acquisition |
 | Free 300 MB per user | — | ~₱0.40/month | — | 10,000 full users ≈ ₱4,000/month |
+
+**Sensitivity to bad images:** if 50% of documents need Pro instead of 10%, cost rises to ~₱0.86 per document and a full 300-document run (₱258) loses ~₱64. Counter-measures: a free photo-quality check at upload (blur, glare, darkness) with an instant retake prompt; Pro with thinking set low (~₱0.62 per Pro read). Together (20% escalation, Pro low) a full run costs ~₱88.
 
 Fixed: Supabase Pro ~$25/month (~₱1,575, includes 100 GB storage), covered by about 9 filings a month. Biggest uncertainty: how many thinking tokens Pro uses, and what share of documents need it. Both are measured in the model test.
 
@@ -206,7 +210,7 @@ Plan: port the Python engine and tests in this repo to TypeScript for Supabase E
 |---|---|---|
 | Now | — | Launch the free 8% vs OSD calculator (no server, no AI cost) to collect interest |
 | Jan 25, 2027 | Q4 2551Q | Soft launch with OSD/graduated filers; recruit the first bookkeepers |
-| **Apr 15, 2027** | **Annual return season** | Main launch: annual 1701A, trial, tracker |
+| **Apr 15, 2027** | **Annual return season** | Main launch: trial, parse runs, free annual return from the tracker |
 | May 15, 2027 | Q1 1701Q; 8% choice locked for the year | Convert calculator users |
 | Aug 15 / Nov 15 | Q2 / Q3 1701Q | Retention through the tracker and reminders |
 
