@@ -88,6 +88,36 @@ Corporate income tax is 20% for small corporations (taxable income up to ₱5M, 
 3. **NCR stays under ₱3M**, so it pays 3% percentage tax; the national totals cross ₱3M and pay VAT.
 4. **Freelancers are not included.** If even a small share are BIR-registered and adopt Takatax, it's added revenue.
 
+## 7. Scenario: 1.5% of sole proprietors
+
+Same assumptions as sections 3–5, with direct customers at **1.5%** instead of 0.1%. Partners unchanged (1,608 nationally, 288 in NCR).
+
+| | Philippines | NCR |
+|---|---|---|
+| **Direct customers (1.5%)** | **16,906** | **3,026** |
+| Regular (90%) | 15,215 | 2,723 |
+| Premium (10%) | 1,691 | 303 |
+| Regular users with storage add-on | 845 | 151 |
+
+| | PH: direct only | PH: + partners (1 client) | NCR: direct only | NCR: + partners (1 client) |
+|---|---|---|---|---|
+| Revenue | ₱55,102,020 | ₱57,977,124 | ₱9,864,324 | ₱10,379,268 |
+| AI cost | ₱16,554,432 | ₱18,098,112 | ₱2,963,136 | ₱3,239,616 |
+| Total costs | ₱18,566,690 | ₱20,189,907 | ₱3,350,747 | ₱3,641,472 |
+| **Profit before tax** | **₱36,535,330 (66%)** | **₱37,787,217 (65%)** | **₱6,513,577 (66%)** | **₱6,737,796 (65%)** |
+| VAT | –₱5,756,193 | –₱6,056,539 | –₱1,030,470 | –₱1,084,263 |
+| Corporate income tax (25%) | –₱7,694,784 | –₱7,932,670 | –₱1,370,777 | –₱1,413,383 |
+| **Net profit** | **≈ ₱23.08M** | **≈ ₱23.80M** | **≈ ₱4.11M** | **≈ ₱4.24M** |
+| Net per month | ≈ ₱1.92M | ≈ ₱1.98M | ≈ ₱343,000 | ≈ ₱353,000 |
+
+**At 3 clients per partner:** Philippines ≈ ₱63.7M revenue, ≈ ₱25.2M net; NCR ≈ ₱11.4M revenue, ≈ ₱4.50M net.
+
+Reading it:
+- At 1.5%, **direct customers carry the business**; partners add only ~5% of revenue at one client each.
+- Taxable income is above ₱5M in every column, so **corporate income tax is 25%**, and all columns pay VAT.
+- **Costs not modelled become material at this size:** customer support staff, a larger hosting plan, and storage (1,691 Premium users × 15 GB ≈ 25 TB, the point where the strategy doc says to move older files to Cloudflare R2 or Backblaze B2). Salaries and marketing are still excluded.
+- 1.5% is 15 times the base case. Treat it as a growth target, not a year-one plan.
+
 ## Sources
 
 - 2023 List of Establishments, MSME counts: [BSP presentation](https://www.bsp.gov.ph/Inclusive%20Finance/EFLP/EFLP_MSMEs_01a.pdf), [DTI 2024 MSME statistics](https://www.dti.gov.ph/dti-knowledge-hub/dti-statistics/dti-msme-statistics), [DTI 2023 MSME Statistics in Brief](https://dtiwebfiles.s3.ap-southeast-1.amazonaws.com/MSME+Resources/2023+Philippine+MSME+Statistics+in+Brief_as+of+22+November+2024.pdf)
