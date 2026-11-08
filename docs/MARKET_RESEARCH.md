@@ -11,7 +11,7 @@
 | Customers at 0.1% / 1.5% | 1,127 / 16,906 nationally | 4, 7 |
 | Full-year net profit at 0.1% (with partners, 35% operating costs, worst-case AI) | ≈ ₱910,000 nationally (≈ ₱1.44M at the 80-20 parsing split) | 8, 9 |
 | Full-year net profit at 1.5% (same basis) | ≈ ₱11.25M nationally (≈ ₱14.68M at 80-20) | 8, 9 |
-| 36-month plan: 0.1% by month 12, 1.4% by month 36 | 15,779 customers by month 36; ≈  net over 36 months (direct customers only; year 1 counts only AI and cloud costs) | 10 |
+| 36-month plan: 0.1% by month 12, 1.4% by month 36 | 15,779 customers by month 36; ≈ ₱8.72M net over 36 months (direct customers only; year 1 counts only AI and cloud costs) | 10 |
 
 Sections 5 and 7 show profit **before** operating costs; section 8 is the full profit and loss.
 
@@ -267,7 +267,7 @@ Monthly money, per customer: revenue ~₱272 (90% regular running monthly at ₱
 | **Net profit** | **₱1,012,220** | **₱1,719,030** | **₱5,993,367** | **₱8,724,617** |
 
 Reading it:
-- **Year 1 keeps ~65% of revenue as profit** because only AI and cloud are counted. In reality the payment provider still deducts its fee (~2.5%, about ₱50,000 over year 1), and launching needs marketing, people and equipment; those are funded outside this table (startup capital, the founder's own time, bookkeeper partners and free channels such as the calculator and the community).
+- **Year 1 keeps ~64% of revenue as profit before income tax** because only AI and cloud are counted. In reality the payment provider still deducts its fee (~2.5%, about ₱50,000 over year 1), and launching needs marketing, people and equipment; those are funded outside this table (startup capital, the founder's own time, bookkeeper partners and free channels such as the calculator and the community).
 - **From year 2 the full cost structure applies**, so the margin settles near the section 8 levels.
 - **Marketing budget per new customer:** with marketing at 15% of revenue from month 13, it funds ~₱334 per new customer.
 - **At the 80-20 parsing split** (section 9), AI drops from ~₱82 to ~₱59 per customer a month, adding ~₱23 of profit per customer per month (~₱360,000 a month by month 36).

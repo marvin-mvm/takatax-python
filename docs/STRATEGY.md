@@ -130,7 +130,7 @@ Inputs: Gemini 3 Flash $0.50 / $3 per million tokens (input / output); Claude Ha
 | Free trial (COR + 10 documents) | — | ~₱3.50 | — | customer acquisition |
 | Free 300 MB per user | — | ~₱0.40/month | — | 10,000 full users ≈ ₱4,000/month |
 
-**Projections:** see [`MARKET_RESEARCH.md`](MARKET_RESEARCH.md) for market size, the partner channel, the full profit and loss with operating costs (marketing 15%, other operating 5%, staff 10%, equipment 5%), the 50-50 vs 80-20 parsing split and the 36-month plan. Headline: at 0.1% of sole proprietors plus partners, ≈ ₱910,000 net a year in the worst case (≈ ₱1.44M at 80-20); at 1.5%, ≈ ₱11.25M (≈ ₱14.68M at 80-20); the 36-month plan reaches 15,779 customers and ≈ ₱8.13M cumulative net. Takatax itself moves from 3% percentage tax to **VAT once revenue passes ₱3M**; decide whether prices are VAT-inclusive (assumed in the projections) or VAT is added on top once registered.
+**Projections:** see [`MARKET_RESEARCH.md`](MARKET_RESEARCH.md) for market size, the partner channel, the full profit and loss with operating costs (marketing 15%, other operating 5%, staff 10%, equipment 5%), the 50-50 vs 80-20 parsing split and the 36-month plan. Headline: at 0.1% of sole proprietors plus partners, ≈ ₱910,000 net a year in the worst case (≈ ₱1.44M at 80-20); at 1.5%, ≈ ₱11.25M (≈ ₱14.68M at 80-20); the 36-month plan reaches 15,779 customers and ≈ ₱8.72M cumulative net (year 1 counts only AI and cloud costs; launch marketing, people and equipment in year 1 are funded separately). Takatax itself moves from 3% percentage tax to **VAT once revenue passes ₱3M**; decide whether prices are VAT-inclusive (assumed in the projections) or VAT is added on top once registered.
 
 **Photo prep before upload (built: `web/photo-prep/`):** rotates phone photos upright, shrinks them to 2,000 px, applies a gentle contrast boost and flags blurry, dark or glary photos for a retake, all in the browser at no cost. It lowers the share of documents needing re-reads, which moves the parsing split toward 80-20. Auto-crop and straightening come later with a native app (Android ML Kit Document Scanner, iOS VisionKit).
 
@@ -238,4 +238,4 @@ Done: tax rules engine prototype (Python, tested), receipt-reading prototype (si
 4. Build per-field confidence, the arithmetic checks, escalation and the review screen; add 0619-E and 1601-EQ to the engine.
 5. CPA review of the engine; lawyer review of the legal checklist.
 6. Choose a payment provider; replace the dev payment stub with checkout and a verified webhook.
-7. Plan year-1 funding: the 36-month plan's percentage-based costs understate early salaries, equipment and launch marketing.
+7. Plan year-1 funding: the 36-month plan counts only AI and cloud costs in year 1, so launch marketing, people, equipment and payment fees (~₱50,000) need separate money.
