@@ -10,7 +10,7 @@ A pay-as-you-go tax platform for Filipino self-filers, freelancers and small bus
 - **For bookkeepers and CPAs:** a free platform to manage clients, meet new ones and get discounted filings.
 - **What Takatax never does:** file returns, touch the BIR's software, or hold money between taxpayers and bookkeepers. Users (or their accredited bookkeepers) file themselves.
 
-**No subscriptions.** Filipinos prefer paying per use, so everything is pay-as-you-go. Subscriptions are not considered for at least five years, and only for selected services if ever.
+**Pay-as-you-go first.** Filipinos prefer paying per use, so everything is pay-as-you-go except one optional monthly plan, Premium (section 6), for businesses that upload and parse every month.
 
 ## 2. Tax logic: corrections to the original brief
 
@@ -52,7 +52,13 @@ The upload accepts everything; the engine explains which documents count and why
 
 **Tracker (free, always):** profile from the COR, deadline calendar and reminders, what was filed and paid this year, running income against the ₱3M limit. It's the reason to come back: Q2 only needs new documents because Q1 is stored, and the April annual return is built from the year's data.
 
-**Privacy duties from storing data across quarters:** keep extracted figures, delete photos (unless the user opts into the archive, section 9), clear consent, a stated retention period, real account deletion, and database rules so each account only ever sees its own TIN.
+**Privacy duties from storing data across quarters:** clear consent, a stated retention period, real account deletion, and database rules so each account only ever sees its own TIN. Extracted figures are kept even after the user deletes the photos.
+
+**Document storage:** uploaded photos and PDFs are kept in the user's archive, organized by quarter and linked to each filing, searchable by date, supplier and amount, and shareable with their bookkeeper through access. A notice at upload says so: "Your photos will be kept in your archive (free up to 300 MB). You can delete them any time."
+- **Free: 300 MB** (roughly 500–1,000 compressed receipt photos). When full, users delete old files to upload new ones; their extracted figures and filings stay.
+- **More space:** pay-as-you-go storage or the Premium plan (section 6). Paid space is bought like prepaid load: 30 days, no auto-renewal, with a reminder before it ends.
+- **If paid space lapses:** new uploads are locked; files stay viewable and downloadable for a grace period (e.g. 60 days) with several warnings; then only files above the free 300 MB are deleted.
+- The value sold is organization (filings, search, bookkeeper access, records ready if the BIR asks), not raw space; general cloud storage is far cheaper per GB.
 
 ## 5. How documents are read
 
@@ -74,16 +80,23 @@ Model names never appear in the product or pricing; they change too often.
 
 **Estimated AI cost per 50-photo run:** about ₱5–10 with a cheap reader plus escalation, versus ₱30–60 if everything went to a top model.
 
-## 6. Pricing (all pay-as-you-go)
+## 6. Pricing
 
 | Who | Pays for | Price idea |
 |---|---|---|
 | Self-filer | Quarterly filing (1701Q + 2551Q) | ₱199 |
 | Self-filer | Annual return (1701A) | ₱499 |
 | Self-filer | Double-checked / CPA-reviewed | +₱99 / +₱500–1,000 |
+| Self-filer | Extra storage | ₱250 per 5 GB, 30 days |
+| Self-filer | **Premium (the only monthly plan)** | **₱800/month: 15 GB storage + Premium parser** |
 | Bookkeeper / CPA | Filings for clients | Discounted, e.g. ₱149–169 |
 | Bookkeeper / CPA | Boost in search results | e.g. ₱99 per 7 days |
 | Lenders, banks | Ads (section 9) | Per placement |
+
+**Premium** is for businesses that upload and parse every month. It beats buying separately (3 × ₱250 storage + ₱199 filing = ₱949). Assumptions to confirm:
+- *Premium parser = double-checked reading* for every upload that month.
+- *Includes up to 500 photos a month*; beyond that, the normal pay-as-you-go rate applies. Without a cap, a shop uploading 2,000 photos would cost ₱1,200–2,400 in AI, more than the plan earns.
+- Paid month by month via GCash/Maya (renew when wanted) rather than auto-debit, so it still feels pay-as-you-go.
 
 Money-back if documents can't be read. Payments via PayMongo or Xendit (GCash, Maya); compare fees.
 
@@ -105,6 +118,7 @@ A free public space where taxpayers ask for help and verified bookkeepers and CP
 
 **Posting**
 - Posters are **always anonymous** to everyone; Takatax knows which account posted, for moderation only.
+- Posts **can be deleted but never edited**, so answers always match the question they were given for. Deleting a post removes its answers too; search engines may take a while to drop the page.
 - TIN-like numbers, amounts, phone numbers, emails and names are **always blurred automatically** before a post goes live. No photo uploads in posts. The post box reminds users not to include personal details.
 - **Visibility, chosen per post:** **public by default** (anyone can find it on Google) or **members-only** (visible only to logged-in users, never indexed). The setting is shown in the post box before posting.
 
@@ -133,7 +147,6 @@ A free public space where taxpayers ask for help and verified bookkeepers and CP
 - publish methodology and sample size with every figure; position it as complementary to official data and offer it to BIR, DOF and PSA
 
 **Future features (after the core is solid):**
-- Opt-in document archive for invoices and receipts (businesses must keep records for several years; verify the current period)
 - Bank and e-wallet statement import for freelancers paid by foreign clients
 - Contextual ads from lenders and banks (by page context, not tax data; advertisers responsible for BSP/SEC ad rules)
 - Simple business tools: inventory, procurement, invoicing
