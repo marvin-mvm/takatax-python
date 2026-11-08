@@ -118,6 +118,49 @@ Reading it:
 - **Costs not modelled become material at this size:** customer support staff, a larger hosting plan, and storage (1,691 Premium users × 15 GB ≈ 25 TB, the point where the strategy doc says to move older files to Cloudflare R2 or Backblaze B2). Salaries and marketing are still excluded.
 - 1.5% is 15 times the base case. Treat it as a growth target, not a year-one plan.
 
+## 8. Full profit and loss: cloud scaling and operating costs
+
+Adds to sections 5 and 7 (partners at 1 client each): cloud and storage costs that grow with the customer base, and operating costs as a share of revenue: **marketing 20%, other operating 10%** (electricity, travel, subscriptions such as CRM, phone dialer, email), **staff 15%, equipment 5%**. Still the worst case for AI (every run full, half of documents unsure).
+
+**Cloud and storage on Takatax's side (monthly):**
+- Under 5,000 accounts: Supabase Pro with small compute (~$40) + Netlify Pro ($19) + storage at $0.021/GB + downloads above the 250 GB included at $0.09/GB.
+- 5,000+ accounts: Supabase Pro with a 2-core/8 GB database (~$135), point-in-time backups ($100), a parsing worker service (~$150, estimate), Netlify Pro ($19). Storage tiered: newest 20% on Supabase, older 80% on Backblaze B2 (~$0.006/GB) served through Cloudflare.
+- Once stored files pass ~3 TB, tiering applies at any size.
+
+| | PH 0.1% | NCR 0.1% | PH 1.5% | NCR 1.5% |
+|---|---|---|---|---|
+| Accounts (direct + partner clients) | 2,735 | 490 | 18,514 | 3,314 |
+| Stored files | ~2.8 TB | ~0.5 TB | ~34.6 TB | ~6.2 TB |
+| **Revenue** | **₱6,549,336** | **₱1,171,560** | **₱57,977,124** | **₱10,379,268** |
+| AI | ₱2,647,296 | ₱474,240 | ₱18,098,112 | ₱3,239,616 |
+| Payment fees + trials | ₱167,678 | ₱29,996 | ₱1,508,599 | ₱270,073 |
+| Cloud + storage | ₱88,639 (~$117/mo) | ₱50,812 (~$67/mo) | ₱569,630 (~$753/mo) | ₱110,421 (~$146/mo) |
+| **Gross profit** | **₱3,645,723 (56%)** | **₱616,512 (53%)** | **₱37,800,783 (65%)** | **₱6,759,158 (65%)** |
+| Marketing (20%) | ₱1,309,867 | ₱234,312 | ₱11,595,425 | ₱2,075,854 |
+| Other operating (10%) | ₱654,934 | ₱117,156 | ₱5,797,712 | ₱1,037,927 |
+| Staff (15%) | ₱982,400 | ₱175,734 | ₱8,696,569 | ₱1,556,890 |
+| Equipment (5%) | ₱327,467 | ₱58,578 | ₱2,898,856 | ₱518,963 |
+| **Profit before tax** | **₱371,055 (6%)** | **₱30,732 (3%)** | **₱8,812,221 (15%)** | **₱1,569,524 (15%)** |
+| Business tax | VAT –₱145,436 | 3% PT –₱35,147 | VAT –₱1,882,282 | VAT –₱336,108 |
+| Corporate income tax | 20%: –₱45,124 | ₱0 | 25%: –₱1,732,485 | 20%: –₱246,683 |
+| **Net profit** | **≈ ₱180,500 (2.8%)** | **≈ –₱4,400 (break-even)** | **≈ ₱5.20M (9.0%)** | **≈ ₱987,000 (9.5%)** |
+| Net per month | ≈ ₱15,000 | ≈ ₱0 | ≈ ₱433,100 | ≈ ₱82,200 |
+
+VAT here is output VAT (12/112 of VAT-inclusive prices) minus input VAT on VAT-able purchases (AI and cloud services, payment fees, marketing, other operating costs, equipment); staff costs carry no VAT. Equipment is treated as a yearly expense rather than depreciated. Confirm both with a CPA.
+
+**If AI costs half the worst case** (closer to typical usage: runs not always full, fewer unsure documents):
+
+| | PH 0.1% | NCR 0.1% | PH 1.5% | NCR 1.5% |
+|---|---|---|---|---|
+| Net profit | ≈ ₱1.13M | ≈ ₱186,000 | ≈ ₱11.26M | ≈ ₱2.14M |
+| Net per month | ≈ ₱93,800 | ≈ ₱15,500 | ≈ ₱938,100 | ≈ ₱178,600 |
+
+Reading it:
+- **Operating costs take 50% of revenue**, so the business only makes real money at scale. At 0.1% it roughly breaks even in the worst case.
+- **AI cost is the swing factor.** In the worst case it's ~31–40% of revenue; halving it more than doubles net profit at every size. The photo-quality check and the 250/300-document caps are what keep it down.
+- **Cloud and storage stay small** (~1% of revenue), even at ~35 TB of stored files.
+- **Marketing at 20% of revenue** is the largest single cost. It's what buys the growth from 0.1% to 1.5%; once growth slows, it can come down.
+
 ## Sources
 
 - 2023 List of Establishments, MSME counts: [BSP presentation](https://www.bsp.gov.ph/Inclusive%20Finance/EFLP/EFLP_MSMEs_01a.pdf), [DTI 2024 MSME statistics](https://www.dti.gov.ph/dti-knowledge-hub/dti-statistics/dti-msme-statistics), [DTI 2023 MSME Statistics in Brief](https://dtiwebfiles.s3.ap-southeast-1.amazonaws.com/MSME+Resources/2023+Philippine+MSME+Statistics+in+Brief_as+of+22+November+2024.pdf)
