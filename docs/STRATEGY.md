@@ -97,7 +97,7 @@ Model names never appear in the product or pricing; they change too often.
 | Self-filer | **Premium (the only monthly plan)** | **₱800/month: 15 GB storage + 300 documents read** |
 | Bookkeeper / CPA | Parse runs for clients | Discounted: ₱149 per run (used in projections) |
 | Bookkeeper / CPA | Boost in search results | e.g. ₱99 per 7 days |
-| Lenders, banks | Ads (section 9) | Per placement |
+| Lenders, banks | Contextual ads (section 9) | ~₱150 per 1,000 impressions (assumed in projections) |
 
 **No parse, no fee.** Revenue comes only from parse runs, storage and Premium. Each document is parsed once, in the month it's uploaded; every form after that is math on stored data and costs nothing to produce, so it's free: 0619-E (withholding agents, months 1–2 of each quarter, due the 10th), 1601-EQ, 2551Q, 1701Q and the annual return. Users run whenever they like; each run is ₱199 regardless of size. Freelancers typically batch one run per quarter; withholding agents (clinics, shops paying rent or contractors) usually run monthly. Takatax shows the totals; documents a business issues itself (2307s to its suppliers, the QAP) stay the business's own work. 2307s a user receives are uploads and count toward the run's 250. Engine support for 0619-E and 1601-EQ still has to be built.
 
@@ -129,6 +129,8 @@ Inputs: Gemini 3 Flash $0.50 / $3 per million tokens (input / output); Claude Ha
 | Extra storage, 5 GB (₱250) | ₱244 | ₱7 | ₱237 | 97% |
 | Free trial (COR + 10 documents) | — | ~₱3.50 | — | customer acquisition |
 | Free 300 MB per user | — | ~₱0.40/month | — | 10,000 full users ≈ ₱4,000/month |
+
+**Product documents:** [`PRD.md`](PRD.md), [`MVP_SPEC.md`](MVP_SPEC.md), [`FEASIBILITY.md`](FEASIBILITY.md), [`UI_SPEC.md`](UI_SPEC.md), [`BACKEND.md`](BACKEND.md). The feasibility study's combined model (direct customers, partners, boosts and ads; every run maxed) gives ≈ ₱10.04M (worst, 50-50) to ≈ ₱12.83M (best, 80-20) net over 36 months.
 
 **Projections:** see [`MARKET_RESEARCH.md`](MARKET_RESEARCH.md) for market size, the partner channel, the full profit and loss with operating costs (marketing 15%, other operating 5%, staff 10%, equipment 5%), the 50-50 vs 80-20 parsing split and the 36-month plan. Headline: at 0.1% of sole proprietors plus partners, ≈ ₱910,000 net a year in the worst case (≈ ₱1.44M at 80-20); at 1.5%, ≈ ₱11.25M (≈ ₱14.68M at 80-20); the 36-month plan reaches 15,779 customers and ≈ ₱8.72M cumulative net (year 1 counts only AI and cloud costs; launch marketing, people and equipment in year 1 are funded separately). Takatax itself moves from 3% percentage tax to **VAT once revenue passes ₱3M**; decide whether prices are VAT-inclusive (assumed in the projections) or VAT is added on top once registered.
 
@@ -209,14 +211,14 @@ A free public space where taxpayers ask for help and verified bookkeepers and CP
 
 ## 12. Tech stack
 
-- **Netlify:** the website, deployed from GitHub.
-- **Supabase:** login, database, private file storage, backend functions, secrets (Singapore region).
-- **AI APIs:** document reading only, called from Supabase functions, never the browser.
+- **Netlify:** the Next.js website (Node.js 20) and backend functions, deployed from GitHub. See [`UI_SPEC.md`](UI_SPEC.md) and [`BACKEND.md`](BACKEND.md).
+- **Supabase:** login, database, private file storage, realtime progress (Singapore region).
+- **AI APIs:** document reading only, called from backend functions, never the browser.
 - **PayMongo or Xendit:** checkout; their webhook marks runs paid.
 
 - **Photo prep:** runs in the user's browser before upload (`web/photo-prep/`, built and tested).
 
-Plan: port the Python engine and tests in this repo to TypeScript for Supabase Edge Functions. Photos upload straight from the browser to private storage; each document is read by its own function call (avoids size and time limits) with live progress; results are readable only once the run is paid (enforced by database rules, not the browser).
+Plan: port the Python engine and tests in this repo to TypeScript; run the backend as Node.js functions on Netlify (not Supabase Edge Functions), so the whole codebase shares one runtime. Photos upload straight from the browser to private storage; documents are read by background functions in batches from a job queue (avoids size and time limits) with live progress; results are readable only once the run is paid (enforced by database rules, not the browser).
 
 ## 13. Timing
 

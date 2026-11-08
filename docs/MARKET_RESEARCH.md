@@ -15,6 +15,8 @@
 
 Sections 5 and 7 show profit **before** operating costs; section 8 is the full profit and loss.
 
+The combined model (direct customers on the 36-month path **plus** partners, boosts and lender/bank ads, worst and best case, every run maxed) is in [FEASIBILITY.md](FEASIBILITY.md): ≈ ₱10.04M (worst) to ≈ ₱12.83M (best) net over 36 months.
+
 ## 1. Target: sole proprietors
 
 The target is **sole proprietors**, measured by **operating micro enterprises** (PSA 2023 List of Establishments). Freelancers are left out: there is no official count, so they are treated as upside, not part of the plan.

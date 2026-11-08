@@ -4,8 +4,10 @@ Pay-per-run tax computation for Philippine sole proprietors and other self-filer
 
 - **Product plan** (pricing, reading pipeline, accounts, bookkeeper platform, community, legal checklist): [`docs/STRATEGY.md`](docs/STRATEGY.md)
 - **Market sizing and projections** (sole proprietors, partners, full profit and loss, 36-month plan): [`docs/MARKET_RESEARCH.md`](docs/MARKET_RESEARCH.md)
+- **PRD:** [`docs/PRD.md`](docs/PRD.md) · **MVP spec:** [`docs/MVP_SPEC.md`](docs/MVP_SPEC.md) · **Feasibility study:** [`docs/FEASIBILITY.md`](docs/FEASIBILITY.md)
+- **UI spec** (Next.js on Node.js, design system): [`docs/UI_SPEC.md`](docs/UI_SPEC.md) · **Backend documentation:** [`docs/BACKEND.md`](docs/BACKEND.md)
 
-This repository is the **prototype**: a tested Python tax engine, a single-model receipt reader, a FastAPI app and in-browser photo prep. The production plan (Supabase + Netlify, Flash → Haiku → Pro reader) is in the strategy doc.
+This repository is the **prototype**: a tested Python tax engine, a single-model receipt reader, a FastAPI app and in-browser photo prep. The production plan (Next.js and Node.js on Netlify, Supabase, Flash → Haiku → Pro reader) is in the UI spec and backend documentation.
 
 ## How it works
 
