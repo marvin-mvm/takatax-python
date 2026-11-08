@@ -83,7 +83,6 @@ Model names never appear in the product or pricing; they change too often.
 | Self-filer | Double-checked / CPA-reviewed | +₱99 / +₱500–1,000 |
 | Bookkeeper / CPA | Filings for clients | Discounted, e.g. ₱149–169 |
 | Bookkeeper / CPA | Boost in search results | e.g. ₱99 per 7 days |
-| Bookkeeper / CPA | Sending an offer to a help request | e.g. ₱30–50 per offer |
 | Lenders, banks | Ads (section 9) | Per placement |
 
 Money-back if documents can't be read. Payments via PayMongo or Xendit (GCash, Maya); compare fees.
@@ -95,18 +94,33 @@ Free to join and use, no subscription. They keep 100% of their own fees, paid di
 - **Client access:** the client owns their account and taps "Give my bookkeeper access". The bookkeeper works inside each client's separate account, every action is logged, and the client can revoke access. No password sharing.
 - **Verified badge:** shows exactly what was checked: BIR tax-agent accreditation number, PRC licence for CPAs, business registration, ID, and the date checked. Re-check on expiry. Competence is left to reviews.
 - **Reviews:** only from clients linked to the bookkeeper who completed a filing. Bookkeepers can reply publicly. No tax figures in reviews.
-- **Boosts:** labelled "Sponsored"; only bookkeepers above a minimum rating (e.g. 4.0★) can buy them; organic ranking stays by rating, reviews and location (city / RDO).
+- **Boosts (bookkeeper ads):** paid promotion of a bookkeeper's profile in search results, labelled "Sponsored"; only bookkeepers above a minimum rating (e.g. 4.0★) can buy them; organic ranking stays by rating, reviews and location (city / RDO).
 - **Safety:** in-app chat with a report button; standing warnings never to share passwords; fast suspension of reported accounts.
 - **Partner obligations:** business registration; BIR tax-agent accreditation if they file for clients for a fee (their legal duty, declared at sign-up); client consent required; client data stays in Takatax.
 - **Cold start:** recruit bookkeepers first. Each brings existing clients, so the directory launches populated.
 
-## 8. Help requests (taxpayers looking for a bookkeeper)
+## 8. Community: anonymous questions, bookkeeper answers
 
-Tax returns and government IDs are **sensitive personal information** under the Data Privacy Act, so no searchable list of taxpayers is ever sold or shown.
+A free public space where taxpayers ask for help and verified bookkeepers and CPAs answer. It brings search traffic, shows bookkeepers' expertise, and gives users a reason to return.
 
-1. A taxpayer opts in with a separate toggle (off by default, withdrawable) and posts a request, sharing only what they choose: city/RDO, type (e.g. freelancer, 8%), what they need, and a broad size band ("under ₱1M a year"). Never TIN, exact income or returns.
-2. Bookkeepers see anonymous requests and pay a small fee to send an offer. Max 5 offers per request.
-3. The taxpayer compares offers, ratings and reviews, and accepts one. Only then are contact details shared.
+**Posting**
+- Posters are **always anonymous** to everyone; Takatax knows which account posted, for moderation only.
+- TIN-like numbers, amounts, phone numbers, emails and names are **always blurred automatically** before a post goes live. No photo uploads in posts. The post box reminds users not to include personal details.
+- **Visibility, chosen per post:** **public by default** (anyone can find it on Google) or **members-only** (visible only to logged-in users, never indexed). The setting is shown in the post box before posting.
+
+**Answering**
+- Only **verified bookkeepers and CPAs** can comment. The poster can reply in their own thread; other users can't.
+- Answers must actually help; "message me" answers are removed. Daily comment limits per bookkeeper.
+- **No paid or sponsored answers.** Answers are ranked by the poster's "This helped" mark and community helpfulness only.
+- Each answer is labelled "From [name], verified bookkeeper. Not reviewed by Takatax."
+
+**Chat**
+- Anyone can open a bookkeeper's profile from an answer and **start a chat**.
+- **Only users start chats**; bookkeepers can't message anyone first. **Users can't chat with other users.**
+- **Messages can't be deleted** by either side, stated clearly before the first chat. They're kept for a defined period (e.g. 3–5 years, set with a lawyer) for safety and disputes, then deleted. After an account is deleted, its chats are kept only for that purpose, locked, and read by staff only when a problem is reported.
+- **Tax documents go through "give my bookkeeper access"**, not chat attachments, so sensitive files stay in the client's account.
+
+**Moderation:** report buttons on posts, answers and chats; fast suspension; published community rules.
 
 ## 9. Data, lenders and future features
 
@@ -134,10 +148,10 @@ Tax returns and government IDs are **sensitive personal information** under the 
 
 ## 11. Legal checklist before launch
 
-- Data Privacy Act: privacy notice, separate consents (processing, AI reading, research use, help requests, archive), NPC registration check, processor agreements with AI and cloud providers, breach procedure.
+- Data Privacy Act: privacy notice, separate consents (processing, AI reading, research use, archive), chat retention notice, NPC registration check, processor agreements with AI and cloud providers, breach procedure.
 - Disclaimer on every result: a computation tool, not tax advice. Never call the product a "tax advisor".
 - Bookkeeper partner terms (accreditation, consent, no password sharing).
-- Marketplace terms: reviews, boosts labelled as sponsored, chat conduct, suspension.
+- Community and marketplace terms: anonymous posting, automatic blurring, public vs members-only posts, reviews, boosts labelled as sponsored, chat rules and retention, suspension.
 - A Philippine tax lawyer to review the above, and a CPA to review `rules/engine.py` against 10 real filed returns.
 
 ## 12. Tech stack
