@@ -161,6 +161,31 @@ Reading it:
 - **Cloud and storage stay small**: about 1% of revenue nationally, even at ~35 TB of stored files (4% in the small NCR-only case, where the fixed hosting cost weighs more).
 - **Marketing at 15% of revenue** is still the largest operating cost and the main lever for growing from 0.1% toward 1.5%.
 
+## 9. Parsing split: 50-50 vs 80-20
+
+Same as section 8 (operating costs 35%, partners at 1 client each, every run full). Only the share of documents Flash is unsure about changes. In both cases 40% of rechecked documents go on to Pro.
+
+| | 50-50 | 80-20 |
+|---|---|---|
+| Documents Flash reads confidently | 50% | 80% |
+| Rechecked by Haiku | 50% | 20% |
+| Reach Pro | 20% | 8% |
+| AI cost per document | ~₱0.32 | ~₱0.23 |
+| Full 250-document run | ₱80 | ₱57 |
+| Premium month (300 documents) | ₱96 | ₱69 |
+
+| Net profit (12 months) | PH 0.1% | NCR 0.1% | PH 1.5% | NCR 1.5% |
+|---|---|---|---|---|
+| Revenue | ₱6,549,336 | ₱1,171,560 | ₱57,977,124 | ₱10,379,268 |
+| AI, 50-50 | ₱2,647,296 (40%) | ₱474,240 (40%) | ₱18,098,112 (31%) | ₱3,239,616 (31%) |
+| AI, 80-20 | ₱1,899,435 (29%) | ₱340,267 (29%) | ₱12,985,395 (22%) | ₱2,324,424 (22%) |
+| **Net, 50-50** | **≈ ₱910,000 (13.9%)** | **≈ ₱137,000 (11.7%)** | **≈ ₱11.25M (19.4%)** | **≈ ₱2.14M (20.6%)** |
+| **Net, 80-20** | **≈ ₱1.44M (22.1%)** | **≈ ₱244,000 (20.8%)** | **≈ ₱14.68M (25.3%)** | **≈ ₱2.80M (26.9%)** |
+| Net per month, 50-50 | ≈ ₱75,900 | ≈ ₱11,400 | ≈ ₱937,800 | ≈ ₱178,600 |
+| Net per month, 80-20 | ≈ ₱120,400 | ≈ ₱20,400 | ≈ ₱1.22M | ≈ ₱233,100 |
+
+Moving from 50-50 to 80-20 adds ~₱534,000 (PH 0.1%) to ~₱3.42M (PH 1.5%) of net profit a year. Better photos (the upload quality check) are what move the split.
+
 ## Sources
 
 - 2023 List of Establishments, MSME counts: [BSP presentation](https://www.bsp.gov.ph/Inclusive%20Finance/EFLP/EFLP_MSMEs_01a.pdf), [DTI 2024 MSME statistics](https://www.dti.gov.ph/dti-knowledge-hub/dti-statistics/dti-msme-statistics), [DTI 2023 MSME Statistics in Brief](https://dtiwebfiles.s3.ap-southeast-1.amazonaws.com/MSME+Resources/2023+Philippine+MSME+Statistics+in+Brief_as+of+22+November+2024.pdf)
