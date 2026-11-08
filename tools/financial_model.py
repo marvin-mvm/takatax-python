@@ -1,5 +1,8 @@
 """Takatax 36-month financial model (worst = 50-50 parsing split, best = 80-20).
 
+Revenue streams: parse runs, Premium, storage add-ons, partner client runs,
+bookkeeper/CPA boosts, lender/bank ads, paid MCP research access.
+
 Every run is maxed: 250 documents per ₱199 / ₱149 run, 300 per Premium month.
 """
 import json, sys
@@ -17,6 +20,10 @@ AD_VIEWS = 12                  # ad-bearing page views per account per month
 AD_FILL = 0.60                 # share of those views sold
 AD_CPM = 150.0                 # ₱ per 1,000 sold impressions (~$2.4)
 SECONDARY_START = 7            # boosts and lender/bank ads launch in month 7
+RESEARCH_START = 13            # paid MCP research access launches in month 13
+RESEARCH_SUBS = (3, 30)        # subscribers at month 13 and month 36 (linear ramp)
+RESEARCH_PRICE = 0.5 * 2_500 + 0.5 * 9_900   # 50% academic ₱2,500 + 50% professional ₱9,900 per month
+RESEARCH_HOSTING = 20 * 63     # MCP server and aggregation jobs, ~$20/month
 FEE = 0.025
 OPEX = dict(marketing=0.15, other=0.05, staff=0.10, equipment=0.05)
 
@@ -59,9 +66,14 @@ def run(case):
         on = m >= SECONDARY_START
         rev_boost = partners * BOOST_UPTAKE * BOOST_MONTH if on else 0.0
         rev_ads = accounts * AD_VIEWS * AD_FILL * AD_CPM / 1000 if on else 0.0
-        rev = rev_runs + rev_prem + rev_stor + rev_partner + rev_boost + rev_ads
+        if m >= RESEARCH_START:
+            subs = RESEARCH_SUBS[0] + (RESEARCH_SUBS[1] - RESEARCH_SUBS[0]) * (m - RESEARCH_START) / (36 - RESEARCH_START)
+        else:
+            subs = 0.0
+        rev_research = subs * RESEARCH_PRICE
+        rev = rev_runs + rev_prem + rev_stor + rev_partner + rev_boost + rev_ads + rev_research
         ai = reg * run_ai + prem * prem_ai + partners * run_ai + signups * trial_ai
-        cloud = cloud_month(accounts, gb)
+        cloud = cloud_month(accounts, gb) + (RESEARCH_HOSTING if m >= RESEARCH_START else 0.0)
         y = (m - 1) // 12 + 1
         if y == 1:  # year 1: AI and cloud only
             fees = 0.0
@@ -71,7 +83,7 @@ def run(case):
             opex = {k: v * rev for k, v in OPEX.items()}
         row = dict(m=m, direct=dr, ncr=round(dr * NCR_SHARE), signups=round(signups), partners=round(partners),
                    accounts=round(accounts), gb=gb, rev_runs=rev_runs, rev_prem=rev_prem, rev_stor=rev_stor,
-                   rev_partner=rev_partner, rev_boost=rev_boost, rev_ads=rev_ads, rev=rev, ai=ai, cloud=cloud,
+                   rev_partner=rev_partner, rev_boost=rev_boost, rev_ads=rev_ads, research_subs=subs, rev_research=rev_research, rev=rev, ai=ai, cloud=cloud,
                    fees=fees, **opex)
         row["costs"] = ai + cloud + fees + sum(opex.values())
         months.append(row)
@@ -112,7 +124,7 @@ if __name__ == "__main__":
                   f"partner {a['rev_partner']:,.0f} boost {a['rev_boost']:,.0f} ads {a['rev_ads']:,.0f}) | AI {a['ai']:,.0f} cloud {a['cloud']:,.0f} "
                   f"fees {a['fees']:,.0f} opex {a['marketing']+a['other']+a['staff']+a['equipment']:,.0f} | {a['btax_kind']} {a['btax']:,.0f} "
                   f"| PBT {a['pbt']:,.0f} ({a['pbt']/a['rev']:.0%}) CIT{a['cit_rate']:.0%} {a['cit']:,.0f} NET {a['net']:,.0f} ({a['net']/a['rev']:.1%})")
-            for k in ("rev", "net", "rev_boost", "rev_ads"):
+            for k in ("rev", "net", "rev_boost", "rev_ads", "rev_research"):
                 tot[k] = tot.get(k, 0) + a[k]
         print("  36m:", {k: round(v) for k, v in tot.items()})
         m36 = r["months"][-1]

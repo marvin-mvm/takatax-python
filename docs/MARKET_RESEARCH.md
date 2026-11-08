@@ -15,7 +15,7 @@
 
 Sections 5 and 7 show profit **before** operating costs; section 8 is the full profit and loss.
 
-The combined model (direct customers on the 36-month path **plus** partners, boosts and lender/bank ads, worst and best case, every run maxed) is in [FEASIBILITY.md](FEASIBILITY.md): ≈ ₱10.04M (worst) to ≈ ₱12.83M (best) net over 36 months.
+The combined model (direct customers on the 36-month path **plus** partners, boosts, lender/bank ads and paid research access, worst and best case, every run maxed) is in [FEASIBILITY.md](FEASIBILITY.md): ≈ ₱11.05M (worst) to ≈ ₱13.83M (best) net over 36 months.
 
 ## 1. Target: sole proprietors
 

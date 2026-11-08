@@ -87,18 +87,23 @@ All from Google Fonts with system fallbacks (`system-ui, -apple-system, "Segoe U
 | Toast | Short confirmations: "Paid. Reading your documents now." |
 | Empty state | One illustration, one sentence, one action. |
 | Sponsored label | Small caps "Sponsored" on boosted listings and lender/bank ads; never on community answers. |
+| Trend chart | Line chart for indices (base = 100) with sample size under each period; suppressed periods shown as gaps with a "fewer than 20 businesses" note. |
 
 ## 5. Screens and flows
+
+Each screen serves one or more roles as defined in [PRD.md section 4](PRD.md#4-users-and-roles): visitor, account owner, partner, advertiser, research subscriber, staff. Navigation shows only what the signed-in role can use; a user with two roles (for example, a bookkeeper who also owns an account) switches with a role menu in the header.
 
 ### Public
 1. **Home** — headline ("Your BIR figures, from your receipts. ₱199 per run."), the free 8% vs OSD calculator above the fold, how it works in three steps, pricing, bookkeeper directory link.
 2. **Calculator** — inputs for gross, expenses, salary; three option cards with the lowest highlighted. No login.
 3. **Bookkeeper directory** (phase 2) — search by city/RDO, verified badge, rating, "Sponsored" boosted profiles first.
 4. **Community** (phase 2) — anonymous questions, verified answers; public posts are server-rendered for search engines.
+4a. **Quarterly industry report** (phase 3) — free public page and PDF: top-growing and slowing industries, national only, no locations; methodology and sample sizes; link to research access.
 
 ### Sign-up and trial
 5. **Sign up** — email or Google; phone OTP.
 6. **Your COR** — upload BIR Form 2303; we show what we read (TIN, name, RDO, tax types) for confirmation; the user picks their income tax option if the COR doesn't show it. One account per TIN: a TIN already in use shows "This TIN already has an account. Log in or contact support."
+6a. **Research consent** — one optional toggle after the COR step: "Include my figures in anonymous industry statistics (no names, no locations, groups of 20 or more only)." Off by default; changeable in settings.
 7. **Free trial** — up to 10 documents read free, full results.
 
 ### Core loop
@@ -119,6 +124,13 @@ All from Google Fonts with system fallbacks (`system-ui, -apple-system, "Segoe U
 18. **Clients** — list of clients who granted access; open a client to work inside their account.
 19. **Profile and verification** — accreditation number, PRC licence, business registration; badge status.
 20. **Boosts** (phase 2) — buy 7-day boosts per city/RDO; available above the minimum rating.
+
+### Research portal (phase 3, research subscribers)
+21. **Plans** — academic ₱2,500/month, professional ₱9,900/month; checkout; renew monthly.
+22. **API keys** — create (shown once), name, revoke; last-used time.
+23. **Connect** — copy-paste setup for MCP clients (server URL, header), list of tools and metrics, example questions ("Which industries grew fastest last quarter?").
+24. **Usage** — calls this month against the rate limit; query history.
+25. **Methodology** — definitions, consent and suppression rules, method versions.
 
 ## 6. Content rules
 

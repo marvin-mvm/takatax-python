@@ -1,6 +1,6 @@
 # Takatax
 
-Pay-per-run tax computation for Philippine sole proprietors and other self-filers. Upload your COR, invoices, receipts and Form 2307s (photos, PDFs or a ZIP). Get your return figures line by line, plus your **SAWT** schedule. ₱199 per run of up to 250 documents; every form computed from parsed documents is free. No parse, no fee.
+Pay-per-run tax computation for Philippine sole proprietors and other self-filers. Upload your COR, invoices, receipts and Form 2307s (photos, PDFs or a ZIP). Get your return figures line by line, plus your **SAWT** schedule. ₱199 per run of up to 250 documents; every form computed from parsed documents is free. No parse, no fee. Bookkeepers and CPAs use the platform free; lenders and banks advertise contextually; researchers subscribe to anonymous industry trends through an MCP server.
 
 - **Product plan** (pricing, reading pipeline, accounts, bookkeeper platform, community, legal checklist): [`docs/STRATEGY.md`](docs/STRATEGY.md)
 - **Market sizing and projections** (sole proprietors, partners, full profit and loss, 36-month plan): [`docs/MARKET_RESEARCH.md`](docs/MARKET_RESEARCH.md)

@@ -2,6 +2,8 @@
 
 *Version 1.0 · November 2026 · Implements PRD.md section 5 (MVP column). UI in [UI_SPEC.md](UI_SPEC.md); services and data in [BACKEND.md](BACKEND.md); numbers in [FEASIBILITY.md](FEASIBILITY.md).*
 
+Users and roles (account owner, direct customer, partner, partner client, and so on) are as defined in [PRD.md section 4](PRD.md#4-users-and-roles).
+
 ## 1. MVP goal
 
 Prove, with paying users, that Takatax reads Philippine tax documents accurately enough and cheaply enough to sell at ₱199 per run of up to 250 documents, even when every run is maxed out.
@@ -25,10 +27,11 @@ Prove, with paying users, that Takatax reads Philippine tax documents accurately
 9. **Archive and plans:** 300 MB free; storage add-on ₱250/5 GB/30 days; Premium ₱800/month (15 GB, 300 documents); lapse grace period.
 10. **Bookkeeper access:** owner grants/revokes; partner client list; audit log.
 11. **Public:** home page with the free 8% vs OSD calculator.
+12. **Research consent:** the optional opt-in at sign-up and in settings, stored with a consent version. No research outputs yet; collecting consent from month 1 gives 12 months of history for phase 3.
 
 ## 3. Out of scope for the MVP
 
-Directory and badges, reviews, boosts, lender and bank ads, community and chat, income-summary sharing (all phase 2, month 7); native apps and auto-crop; bank/e-wallet statement import; VAT-registered taxpayers' 2550Q; filing with the BIR.
+Directory and badges, reviews, boosts, lender and bank ads, community and chat, income-summary sharing (all phase 2, month 7); research MCP server, research portal and quarterly report (phase 3, month 13); native apps and auto-crop; bank/e-wallet statement import; VAT-registered taxpayers' 2550Q; filing with the BIR.
 
 ## 4. Acceptance criteria
 

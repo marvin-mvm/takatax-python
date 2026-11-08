@@ -11,7 +11,8 @@ Browser (Next.js UI, photo prep in a Web Worker)
 Netlify
    ├── Next.js server routes  /api/v1/*          (Node.js 20, TypeScript)
    ├── Background functions   parse-batch        (Node.js 20, up to 15 min each)
-   └── Scheduled functions    storage-lifecycle, reminders, spend-guard
+   ├── Scheduled functions    storage-lifecycle, reminders, spend-guard, research-aggregates
+   └── Research MCP server    /mcp (Node.js 20, Streamable HTTP, API-key auth)
    │
    ▼
 Supabase (Singapore region)
@@ -48,14 +49,28 @@ web/photo-prep/      browser photo prep (built)
 | **Engine** | Computes returns (1701Q, 2551Q, 0619-E, 1601-EQ, annual) from parsed documents. Pure functions; no I/O. |
 | **Billing** | Creates checkouts, verifies payment webhooks, unlocks runs, manages Premium and storage periods. |
 | **Scheduler** | Storage lifecycle (grace periods, tiering), deadline reminders, AI spend guard, trial cap reset. |
+| **Research** | Monthly job builds consented, suppressed aggregates by industry; the MCP server answers research subscribers' queries from those aggregates only. |
 
-## 3. Data model
+## 3. Roles and access
+
+Roles follow the definitions in [PRD.md section 4](PRD.md#4-users-and-roles).
+
+| Role | Authenticates with | Can access |
+|---|---|---|
+| Visitor | Nothing | Public pages, calculator, public community posts, quarterly reports |
+| Account owner | Supabase session | Their account (one TIN): documents, runs, returns, archive, billing, partner grants |
+| Partner (bookkeeper or CPA) | Supabase session + `partners` row | Accounts that granted them access; their own profile, boosts and partner billing |
+| Advertiser | Staff-managed (no self-serve in phase 2) | Their campaign reports only |
+| Research subscriber | API key (hashed) issued on payment | Research aggregates through `/mcp` and the research portal; **never** account tables |
+| Staff | Supabase session + staff role | Support tools; every read of account data is written to `audit_log` |
+
+## 4. Data model
 
 All tables have `id uuid primary key`, `created_at`, `updated_at`. Money is stored as integer centavos (`bigint`). Sensitive columns are noted.
 
 | Table | Key columns | Notes |
 |---|---|---|
-| `accounts` | `owner_user_id`, `tin` (unique, sensitive), `registered_name`, `rdo_code`, `vat_registered`, `business_type`, `trial_used` | **One account per TIN.** Created from the COR. |
+| `accounts` | `owner_user_id`, `tin` (unique, sensitive), `registered_name`, `rdo_code`, `psic_code` (line of business from the COR), `vat_registered`, `business_type`, `taxpayer_type` (`sole_proprietor` / `withholding_agent` / `freelancer`), `trial_used` | **One account per TIN.** Created from the COR. |
 | `tax_options` | `account_id`, `year`, `regime` (`8_percent` / `graduated_osd` / `graduated_itemized`), `mixed_income` | One row per account per year. |
 | `documents` | `account_id`, `storage_path`, `bytes`, `doc_type`, `doc_date`, `status` (`uploaded` / `reading` / `accepted` / `needs_review` / `rejected`), `reasons[]`, `reader_path` (e.g. `flash`, `flash+haiku`, `flash+haiku+pro`), `run_id` | Photo deleted from storage if the user deletes it; fields stay. |
 | `document_fields` | `document_id`, `field` (`amount`, `vat`, `tin_issuer`, `tin_recipient`, `date`, `doc_number`, `atc`, `income_payment`, `tax_withheld`, `category`), `value`, `confidence`, `source_model`, `user_corrected` | Per-field confidence drives escalation and review. |
@@ -70,11 +85,17 @@ All tables have `id uuid primary key`, `created_at`, `updated_at`. Money is stor
 | `ad_impressions_daily` | `campaign_id`, `date`, `impressions`, `clicks` | Aggregated daily; no per-user tracking. |
 | `community_posts`, `answers` | `author_account_id` (hidden), `body` (blurred), `visibility` (`public` / `members`), `deleted_at` | Phase 2. Posts deletable, never editable. |
 | `chats`, `messages` | `user_id`, `partner_id`, `body`, `retain_until` | Phase 2. Only users start chats; no deletion; retention period applies. |
+| `research_consents` | `account_id`, `granted_at`, `withdrawn_at`, `consent_version` | Opt-in; withdrawal removes the account from future aggregates. |
+| `industry_aggregates` | `period` (month or quarter), `psic_section`, `psic_division`, `metric`, `value`, `sample_size`, `method_version`, `suppressed` | National only: **no location columns**. Built from consented accounts; rows with fewer than 20 businesses stored as `suppressed = true` with no value. |
+| `research_subscribers` | `org_name`, `contact_email`, `tier` (`academic` / `professional`), `status`, `period_ends_at` | Monthly prepaid; academic ₱2,500, professional ₱9,900. |
+| `research_api_keys` | `subscriber_id`, `key_hash`, `created_at`, `revoked_at`, `last_used_at` | Only the hash is stored; key shown once. |
+| `research_query_log` | `subscriber_id`, `tool`, `params jsonb`, `rows_returned`, `at` | Every MCP call, kept for audits. |
+| `research_reports` | `quarter`, `title`, `body_md`, `pdf_path`, `published_at` | Free quarterly report, national, no locations. |
 | `audit_log` | `actor_user_id`, `account_id`, `action`, `details jsonb` | Every partner action and every admin read. |
 | `job_queue` | `run_id`, `document_id`, `stage`, `attempts`, `locked_until`, `last_error` | Postgres-backed queue for the reader. |
 | `ai_spend_daily` | `date`, `provider`, `model`, `tokens_in`, `tokens_out`, `cost_centavos` | Feeds the spend guard and the unit-economics dashboard. |
 
-## 4. Security and privacy
+## 5. Security and privacy
 
 - **Row-level security on every table.** A user reads an account's rows only if they own it or hold active `partner_access`. Example policy for `documents`:
 
@@ -93,7 +114,7 @@ All tables have `id uuid primary key`, `created_at`, `updated_at`. Money is stor
 - **Rate limits:** sign-up, OTP, uploads and trial creation per IP and per account; daily global trial cap.
 - **Webhooks:** verify the provider signature, then process idempotently on `provider_ref`.
 
-## 5. API
+## 6. API
 
 Base path `/api/v1`. JSON in and out. Auth via the Supabase session JWT (`Authorization: Bearer`). Errors: `{ "error": { "code": "...", "message": "..." } }` with plain-language messages.
 
@@ -117,8 +138,12 @@ Base path `/api/v1`. JSON in and out. Auth via the Supabase session JWT (`Author
 | `GET /partners/me/clients` | Bookkeeper's client list. |
 | `POST /partners/me/boosts` | Buy a 7-day boost for an area (phase 2). |
 | `GET /calculator?gross=&expenses=&salary=&year=` | Public 8% vs OSD vs itemized comparison; no auth, no AI. |
+| `PUT /accounts/{id}/research-consent` | Grant or withdraw research consent. |
+| `POST /research/subscribe` | Research subscriber sign-up and checkout (monthly, prepaid). |
+| `POST /research/keys` / `DELETE /research/keys/{id}` | Issue (shown once) or revoke an API key. |
+| `GET /research/reports` | List and read free quarterly reports (public). |
 
-## 6. Reading pipeline
+## 7. Reading pipeline
 
 Triggered when a run is paid. One `job_queue` row per document; `parse-batch` claims up to 25 rows (`for update skip locked`), processes them in parallel, and re-invokes itself until the run's queue is empty.
 
@@ -135,18 +160,44 @@ Retries: provider 429/5xx errors back off exponentially (max 5 attempts); a refu
 
 **Cost per document (November 2026 prices):** Flash ~₱0.17, Haiku ~₱0.05, Pro (thinking low) ~₱0.62. Blended: ~₱0.32 when half of documents need a recheck (worst case), ~₱0.23 at 80-20 (best case). A maxed 250-document run costs ₱79.75 / ₱57.40; a maxed 300-document Premium month ₱95.70 / ₱68.88.
 
-## 7. Tax engine
+## 8. Research MCP server
+
+Research subscribers connect any MCP-compatible AI client (or call it directly) to `https://<domain>/mcp` using the **Model Context Protocol** over Streamable HTTP, authenticating with their API key (`Authorization: Bearer <key>`). The server is a Node.js 20 service using the official MCP TypeScript SDK and reads **only** `industry_aggregates` and `research_reports`.
+
+**Tools**
+
+| Tool | Input | Returns |
+|---|---|---|
+| `list_industries` | — | PSIC sections and divisions with the latest sample size and whether they're publishable |
+| `get_industry_trend` | `industry`, `metric`, `granularity` (`month` / `quarter`), `from`, `to` | Time series of the metric with sample size per period; suppressed periods marked |
+| `get_top_movers` | `period`, `direction` (`growing` / `slowing`), `limit` | Industries ranked by same-business growth for the period |
+| `compare_industries` | `industries[]`, `metric`, `period` | Side-by-side values for one period |
+| `get_quarterly_report` | `quarter` | The published quarterly report text |
+| `get_methodology` | — | Definitions, consent rules, suppression and rounding rules, method version history |
+
+**Metrics:** gross receipts index (median per business, base period = 100), same-business growth (median change for businesses present in both periods), share of businesses growing, filing activity index, tax-option mix (8% / OSD / itemized shares). No exact peso amounts, no counts below 20, no locations.
+
+**Aggregation job** (scheduled, by the 20th of each month, after the 0619-E and 2551Q deadlines):
+1. Select accounts with active research consent and at least one parsed month in each compared period.
+2. Group by PSIC section and division from the COR's line of business. No location fields are read.
+3. Compute medians, indices and shares; round (indices to whole numbers, shares to whole percentages).
+4. Suppress any group with fewer than 20 businesses; store with `method_version` and `sample_size`.
+5. Publish; quarterly aggregates feed the free quarterly report.
+
+**Controls:** per-key rate limit (e.g. 120 calls per hour); every call logged in `research_query_log`; keys revoked when a subscription lapses; subscriber terms forbid re-identification and resale of raw outputs.
+
+## 9. Tax engine
 
 A TypeScript port of `takatax/rules` (rates, validation, engine, optimizer) as pure functions. The 31 Python tests become golden test cases: same inputs, same peso outputs, run in CI. Additions for the MVP: 0619-E and 1601-EQ for withholding agents, and the annual return from stored quarters. Every computed return records `engine_version` so past results can be reproduced.
 
-## 8. Storage lifecycle
+## 10. Storage lifecycle
 
 - Free 300 MB per account; Premium 15 GB; storage add-on 5 GB per 30-day period.
 - At 100% of quota, uploads are blocked with a clear message; deleting photos frees space; extracted fields stay.
 - When a paid period lapses: uploads locked, files viewable and downloadable for 60 days with reminders at 30, 14 and 3 days, then files above 300 MB are deleted (oldest first).
 - Once total storage passes ~3 TB, files older than 90 days move to Backblaze B2 (served through Cloudflare); newest files stay on Supabase.
 
-## 9. Operations
+## 11. Operations
 
 | Area | Plan |
 |---|---|
@@ -156,11 +207,11 @@ A TypeScript port of `takatax/rules` (rates, validation, engine, optimizer) as p
 | Backups | Supabase daily backups; point-in-time recovery from 5,000 accounts |
 | Load | Deadline peaks (10th, 15th, 25th of the month): pre-scale the database, raise worker concurrency, queue absorbs bursts |
 
-## 10. Cloud cost by scale
+## 12. Cloud cost by scale
 
 | Accounts | Monthly cloud and storage (estimate) |
 |---|---|
 | Under 5,000 | Supabase Pro + small compute (~$40), Netlify Pro ($19), storage $0.021/GB: **~$67–117** |
-| ~17,400 (month 36 plan) | Supabase Pro + 2-core/8 GB database (~$135), backups ($100), worker headroom (~$150), Netlify ($19), tiered storage: **~$750** |
+| ~17,400 (month 36 plan) | Supabase Pro + 2-core/8 GB database (~$135), backups ($100), worker headroom (~$150), Netlify ($19), tiered storage, MCP hosting (~$20): **~$770** |
 
 Full cost and revenue modelling: [FEASIBILITY.md](FEASIBILITY.md).
