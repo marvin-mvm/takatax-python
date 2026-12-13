@@ -5,7 +5,7 @@
 | Version | 1.1 |
 | Date | November 2026 |
 | Status | Approved for MVP build |
-| Related | [MVP_SPEC.md](MVP_SPEC.md) · [FEASIBILITY.md](FEASIBILITY.md) · [UI_SPEC.md](UI_SPEC.md) · [BACKEND.md](BACKEND.md) · [STRATEGY.md](STRATEGY.md) · [MARKET_RESEARCH.md](MARKET_RESEARCH.md) |
+| Related | [MVP_SPEC.md](MVP_SPEC.md) · [FEASIBILITY.md](FEASIBILITY.md) · [UI_SPEC.md](UI_SPEC.md) · [BACKEND.md](BACKEND.md) |
 
 ## 1. Purpose
 
@@ -15,7 +15,7 @@ Takatax turns photos of a Philippine taxpayer's documents (COR, invoices, receip
 
 - **Encoding is manual.** Existing tools still make users type every receipt's TIN and amount.
 - **Subscriptions don't fit.** Sole proprietors and freelancers prefer paying per use; competing tools charge monthly.
-- **The rules are easy to get wrong.** Common misunderstandings (receipts under OSD or 8%, 2551Q for 8% filers, the cumulative 1701Q) lead to wrong figures and penalties. See STRATEGY.md section 2.
+- **The rules are easy to get wrong.** Common misunderstandings (receipts under OSD or 8%, 2551Q for 8% filers, the cumulative 1701Q) lead to wrong figures and penalties.
 - **Bookkeepers spend hours encoding** for each client at every deadline.
 - **Micro-business data arrives late.** The PSA's Annual Survey of Philippine Business and Industry publishes preliminary results two years after the reference year; its quarterly survey covers leading industry groups, not micro businesses. Researchers have no timely view of which small-business industries are growing.
 
@@ -193,7 +193,7 @@ Year 1 counts only AI and cloud costs (launch marketing, people and equipment fu
 | Month 13: phase 3 | Research MCP server and the first quarterly industry report (12 months of history available) |
 | Month 13+ | Growth phase (~11.6% monthly customer growth); native app with document scanner |
 
-Calendar anchor (STRATEGY.md): soft launch around the Jan 25, 2027 Q4 2551Q deadline; main push for the Apr 15, 2027 annual return season.
+Calendar anchor: soft launch around the Jan 25, 2027 Q4 2551Q deadline; main push for the Apr 15, 2027 annual return season.
 
 ## 11. Dependencies
 

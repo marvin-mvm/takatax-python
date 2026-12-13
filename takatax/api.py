@@ -2,7 +2,7 @@
 
 MVP storage is in-memory and raw images are never kept: they are read,
 sent for extraction and dropped. Swap `RUNS` for Postgres and `DevPayments`
-for a PayMongo/Xendit GCash checkout before launch (see docs/STRATEGY.md).
+for a PayMongo/Xendit GCash checkout before launch.
 """
 
 from __future__ import annotations

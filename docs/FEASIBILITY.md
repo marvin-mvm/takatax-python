@@ -7,7 +7,7 @@
 | Model | [`tools/financial_model.py`](../tools/financial_model.py) — run `python3 tools/financial_model.py out.json` to reproduce every figure |
 | Basis | Every parse run maxed out (250 documents per run, 300 per Premium month); worst case 50-50 and best case 80-20 parsing splits; 900 : 100 direct-customer split with 50 storage add-ons per 900 regular customers |
 | Terms | Users and roles as defined in [PRD.md section 4](PRD.md#4-users-and-roles) |
-| Related | [PRD.md](PRD.md) · [MVP_SPEC.md](MVP_SPEC.md) · [MARKET_RESEARCH.md](MARKET_RESEARCH.md) · [STRATEGY.md](STRATEGY.md) |
+| Related | [PRD.md](PRD.md) · [MVP_SPEC.md](MVP_SPEC.md) |
 
 ## 1. Summary
 
@@ -110,7 +110,7 @@ Research queries use precomputed aggregates, not AI, so their running cost is ho
 | Direct-customer split | 90% regular, 10% Premium; 50 storage add-ons per 900 regular | Business decision (900 : 100, 50) |
 | Usage | **Every run maxed:** regular customers run monthly (250 documents); Premium uses 300 documents every month; partner clients run monthly (250) | Worst-case usage |
 | Prices | ₱199 run; ₱149 partner run; ₱800 Premium; ₱250 storage add-on | PRD.md section 8 |
-| Partners | Even ramp to 1,608 by month 36, one partner client each | MARKET_RESEARCH.md section 2 |
+| Partners | Even ramp to 1,608 by month 36, one partner client each | Market research (internal) |
 | Boosts | ₱99 per 7 days (≈ ₱429 a month continuous); 15% of partners boosting; from month 7 | Assumption; validate after launch |
 | Lender and bank ads | 12 ad views per account per month, 60% sold, ₱150 per 1,000 (~$2.4 CPM); from month 7 | Between the Philippine Meta median (~$1.3) and global finance CPMs ($6–30) |
 | Research subscriptions | 3 subscribers in month 13 rising evenly to 30 in month 36; average ₱6,200 per month; ~$20/month hosting | Priced below Statista Starter (~₱12,500); assumption to validate |
